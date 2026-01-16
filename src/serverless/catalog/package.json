@@ -1,0 +1,9 @@
+{
+  "name": "catalog-lambda",
+  "version": "1.0.0",
+  "description": "Catalog service Lambda function",
+  "main": "index.js",
+  "dependencies": {
+    "aws-sdk": "^2.1500.0"
+  }
+}

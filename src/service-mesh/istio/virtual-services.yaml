@@ -1,0 +1,100 @@
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: catalog-vs
+  namespace: benchmark-mesh
+spec:
+  hosts:
+  - catalog-service
+  http:
+  - route:
+    - destination:
+        host: catalog-service
+        port:
+          number: 8081
+    timeout: 10s
+    retries:
+      attempts: 3
+      perTryTimeout: 3s
+      retryOn: connect-failure,refused-stream,unavailable,cancelled,resource-exhausted
+
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: cart-vs
+  namespace: benchmark-mesh
+spec:
+  hosts:
+  - cart-service
+  http:
+  - route:
+    - destination:
+        host: cart-service
+        port:
+          number: 8082
+    timeout: 10s
+    retries:
+      attempts: 3
+      perTryTimeout: 3s
+      retryOn: connect-failure,refused-stream,unavailable,cancelled,resource-exhausted
+
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: orders-vs
+  namespace: benchmark-mesh
+spec:
+  hosts:
+  - order-service
+  http:
+  - route:
+    - destination:
+        host: order-service
+        port:
+          number: 8083
+    timeout: 15s
+    retries:
+      attempts: 3
+      perTryTimeout: 5s
+      retryOn: connect-failure,refused-stream,unavailable,cancelled,resource-exhausted
+
+---
+# External routing through gateway
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: benchmark-routing
+  namespace: benchmark-mesh
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - benchmark-gateway
+  http:
+  - match:
+    - uri:
+        prefix: /products
+    route:
+    - destination:
+        host: catalog-service
+        port:
+          number: 8081
+  - match:
+    - uri:
+        prefix: /cart
+    route:
+    - destination:
+        host: cart-service
+        port:
+          number: 8082
+  - match:
+    - uri:
+        prefix: /orders
+    route:
+    - destination:
+        host: order-service
+        port:
+          number: 8083

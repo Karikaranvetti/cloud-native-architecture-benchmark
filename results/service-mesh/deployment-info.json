@@ -1,0 +1,79 @@
+{
+  "architecture": "service-mesh",
+  "deployment_type": "EKS + Istio",
+  "benchmark_date": "2026-01-15/16",
+  "duration_hours": 4.3,
+  "aws_account": "company-sandbox (969340458399)",
+
+  "infrastructure": {
+    "cluster_name": "benchmark-eks",
+    "kubernetes_version": "1.30",
+    "istio_version": "1.20.0",
+    "region": "us-east-1",
+    "node_count": 2,
+    "instance_type": "t3.medium",
+    "instance_specs": {
+      "vcpu": 2,
+      "memory_gb": 4,
+      "cpu_credits": "unlimited",
+      "network_performance": "up to 5 Gbps"
+    },
+    "node_instance_ids": [
+      "i-05e3c9f4ddbc46efa",
+      "i-0c37005c0d87f4a4f"
+    ]
+  },
+
+  "services_deployed": {
+    "catalog-service": {
+      "image": "karikaranmsc/benchmark-catalog:latest",
+      "port": 8081,
+      "replicas": 1
+    },
+    "cart-service": {
+      "image": "karikaranmsc/benchmark-cart:latest",
+      "port": 8082,
+      "replicas": 1
+    },
+    "order-service": {
+      "image": "karikaranmsc/benchmark-order:latest",
+      "port": 8083,
+      "replicas": 1
+    }
+  },
+
+  "istio_configuration": {
+    "profile": "default",
+    "mtls_mode": "STRICT",
+    "ingress_gateway": "istio-ingressgateway",
+    "sidecar_injection": "enabled"
+  },
+
+  "endpoint": "http://afa764d7c318c4134869294db2888b6d-1385590278.us-east-1.elb.amazonaws.com",
+
+  "cloudwatch_summary": {
+    "node1_primary": {
+      "cpu_average_percent": 37.08,
+      "cpu_maximum_percent": 97.68,
+      "cpu_minimum_percent": 3.77,
+      "network_in_gb": 1.29,
+      "network_out_gb": 3.68
+    },
+    "node2_secondary": {
+      "cpu_average_percent": 2.94,
+      "cpu_maximum_percent": 5.07,
+      "cpu_minimum_percent": 1.83
+    }
+  },
+
+  "comparison_with_other_architectures": {
+    "instance_type_difference": {
+      "service_mesh": "t3.medium (2 vCPU fixed, 4GB RAM) x 2 nodes",
+      "monolithic": "t3.micro (2 vCPU burstable, 1GB RAM) x 1",
+      "microservices": "t3.micro (2 vCPU burstable, 1GB RAM) x 1",
+      "serverless": "Lambda 256MB (auto-scaling)"
+    },
+    "reason_for_difference": "Istio requires minimum 4GB RAM for control plane + sidecars. t3.micro (1GB) is insufficient.",
+    "thesis_implication": "Service mesh requires more resources, making direct comparison unfair. However, this reflects real-world trade-offs."
+  }
+}

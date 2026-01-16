@@ -1,0 +1,226 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Cloud Benchmark - Serverless Architecture
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+    Runtime: nodejs20.x
+    Environment:
+      Variables:
+        USE_DYNAMODB: 'true'
+
+Resources:
+  # DynamoDB Tables
+  ProductsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: benchmark-products
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  CartsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: benchmark-carts
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+
+  OrdersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: benchmark-orders
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: userId-index
+          KeySchema:
+            - AttributeName: userId
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  # Lambda Functions
+  CatalogFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: benchmark-catalog
+      CodeUri: catalog/
+      Handler: index.handler
+      Environment:
+        Variables:
+          PRODUCTS_TABLE: !Ref ProductsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ProductsTable
+      Events:
+        Health:
+          Type: Api
+          Properties:
+            Path: /products/health
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        ListProducts:
+          Type: Api
+          Properties:
+            Path: /products
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        GetProduct:
+          Type: Api
+          Properties:
+            Path: /products/{id}
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        CreateProduct:
+          Type: Api
+          Properties:
+            Path: /products
+            Method: POST
+            RestApiId: !Ref BenchmarkApi
+
+  CartFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: benchmark-cart
+      CodeUri: cart/
+      Handler: index.handler
+      Environment:
+        Variables:
+          CART_TABLE: !Ref CartsTable
+          CATALOG_FUNCTION: !Ref CatalogFunction
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CartsTable
+        - LambdaInvokePolicy:
+            FunctionName: !Ref CatalogFunction
+      Events:
+        Health:
+          Type: Api
+          Properties:
+            Path: /cart/health
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        GetCart:
+          Type: Api
+          Properties:
+            Path: /cart/{userId}
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        AddItem:
+          Type: Api
+          Properties:
+            Path: /cart/{userId}/items
+            Method: POST
+            RestApiId: !Ref BenchmarkApi
+        RemoveItem:
+          Type: Api
+          Properties:
+            Path: /cart/{userId}/items/{productId}
+            Method: DELETE
+            RestApiId: !Ref BenchmarkApi
+        ClearCart:
+          Type: Api
+          Properties:
+            Path: /cart/{userId}
+            Method: DELETE
+            RestApiId: !Ref BenchmarkApi
+        InternalGetCart:
+          Type: Api
+          Properties:
+            Path: /internal/cart/{userId}
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        InternalClearCart:
+          Type: Api
+          Properties:
+            Path: /internal/cart/{userId}/clear
+            Method: POST
+            RestApiId: !Ref BenchmarkApi
+
+  OrdersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: benchmark-orders
+      CodeUri: orders/
+      Handler: index.handler
+      Environment:
+        Variables:
+          ORDERS_TABLE: !Ref OrdersTable
+          CART_FUNCTION: !Ref CartFunction
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref OrdersTable
+        - LambdaInvokePolicy:
+            FunctionName: !Ref CartFunction
+      Events:
+        Health:
+          Type: Api
+          Properties:
+            Path: /orders/health
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        CreateOrder:
+          Type: Api
+          Properties:
+            Path: /orders
+            Method: POST
+            RestApiId: !Ref BenchmarkApi
+        GetOrder:
+          Type: Api
+          Properties:
+            Path: /orders/{orderId}
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+        GetUserOrders:
+          Type: Api
+          Properties:
+            Path: /orders/user/{userId}
+            Method: GET
+            RestApiId: !Ref BenchmarkApi
+
+  # API Gateway
+  BenchmarkApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: benchmark-api
+      StageName: prod
+      Cors:
+        AllowMethods: "'*'"
+        AllowHeaders: "'*'"
+        AllowOrigin: "'*'"
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${BenchmarkApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+
+  CatalogFunction:
+    Description: Catalog Lambda Function ARN
+    Value: !GetAtt CatalogFunction.Arn
+
+  CartFunction:
+    Description: Cart Lambda Function ARN
+    Value: !GetAtt CartFunction.Arn
+
+  OrdersFunction:
+    Description: Orders Lambda Function ARN
+    Value: !GetAtt OrdersFunction.Arn

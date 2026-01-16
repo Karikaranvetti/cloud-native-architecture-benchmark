@@ -1,0 +1,41 @@
+{
+  "collection_time": "2026-01-14T18:30:00Z",
+  "benchmark_period": {
+    "start": "2026-01-14T06:40:43Z",
+    "end": "2026-01-14T10:58:30Z"
+  },
+  "lambda_metrics": {
+    "catalog": {
+      "invocations": 500527,
+      "duration_avg_ms": 30.83,
+      "duration_min_ms": 8.29,
+      "duration_max_ms": 1471.19,
+      "errors": 0
+    },
+    "cart": {
+      "invocations": 327112,
+      "duration_avg_ms": 123.25,
+      "duration_min_ms": 8.38,
+      "duration_max_ms": 1578.49,
+      "errors": 0
+    },
+    "orders": {
+      "invocations": 83841,
+      "duration_avg_ms": 372.94,
+      "duration_min_ms": 68.40,
+      "duration_max_ms": 2114.51,
+      "errors": 0
+    }
+  },
+  "totals": {
+    "total_invocations": 911480,
+    "total_errors": 0,
+    "error_rate": "0%"
+  },
+  "notes": [
+    "100% success rate - zero Lambda errors",
+    "Catalog function is fastest (simple reads)",
+    "Orders function is slowest (calls Cart + DynamoDB writes)",
+    "Max duration spikes are cold starts"
+  ]
+}

@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Terraform state (keep .tf files, ignore state)
+.terraform/
+*.tfstate
+*.tfstate.backup
+tfplan
+*.tfplan
+.terraform.lock.hcl
+
+# AWS SAM build artifacts
+.aws-sam/
+samconfig.toml
+
+# Build artifacts
+dist/
+build/
+*.zip
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment variables (never commit secrets!)
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Keep results (this is the public showcase repo)
+# !results/

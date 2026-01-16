@@ -1,0 +1,102 @@
+---
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+metadata:
+  name: benchmark-gateway
+  namespace: benchmark
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - "*"
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: benchmark-routes
+  namespace: benchmark
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - benchmark-gateway
+  http:
+  - match:
+    - uri:
+        prefix: /products
+    route:
+    - destination:
+        host: catalog-service
+        port:
+          number: 8081
+  - match:
+    - uri:
+        prefix: /cart
+    route:
+    - destination:
+        host: cart-service
+        port:
+          number: 8082
+  - match:
+    - uri:
+        prefix: /orders
+    route:
+    - destination:
+        host: order-service
+        port:
+          number: 8083
+  - match:
+    - uri:
+        exact: /health
+    route:
+    - destination:
+        host: catalog-service
+        port:
+          number: 8081
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: catalog-service
+  namespace: benchmark
+spec:
+  host: catalog-service
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: cart-service
+  namespace: benchmark
+spec:
+  host: cart-service
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: order-service
+  namespace: benchmark
+spec:
+  host: order-service
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+---
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: benchmark
+spec:
+  mtls:
+    mode: STRICT

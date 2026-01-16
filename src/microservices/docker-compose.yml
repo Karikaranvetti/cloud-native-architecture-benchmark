@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  catalog-service:
+    build: ./catalog-service
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8081
+      - SERVICE_NAME=catalog
+    networks:
+      - benchmark-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  cart-service:
+    build: ./cart-service
+    ports:
+      - "8082:8082"
+    environment:
+      - PORT=8082
+      - SERVICE_NAME=cart
+      - CATALOG_URL=http://catalog-service:8081
+    depends_on:
+      catalog-service:
+        condition: service_healthy
+    networks:
+      - benchmark-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8082/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8083:8083"
+    environment:
+      - PORT=8083
+      - SERVICE_NAME=orders
+      - CART_URL=http://cart-service:8082
+      - CATALOG_URL=http://catalog-service:8081
+    depends_on:
+      cart-service:
+        condition: service_healthy
+    networks:
+      - benchmark-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8083/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  benchmark-net:
+    driver: bridge

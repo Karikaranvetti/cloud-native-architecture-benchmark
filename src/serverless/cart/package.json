@@ -1,0 +1,9 @@
+{
+  "name": "cart-lambda",
+  "version": "1.0.0",
+  "description": "Cart service Lambda function",
+  "main": "index.js",
+  "dependencies": {
+    "aws-sdk": "^2.1500.0"
+  }
+}

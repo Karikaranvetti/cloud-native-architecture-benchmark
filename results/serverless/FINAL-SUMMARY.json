@@ -1,0 +1,93 @@
+{
+  "architecture": "serverless",
+  "endpoint": "https://ksa6tmatsf.execute-api.us-east-1.amazonaws.com/prod",
+  "start_time": "2026-01-14T06:40:43Z",
+  "end_time": "2026-01-14T10:58:30Z",
+  "repetitions": 3,
+  "scenarios": {
+    "baseline": {
+      "runs": 3,
+      "response_time_ms": {
+        "p50_avg": 674.45,
+        "p95_avg": 805.11,
+        "p99_avg": 805.11,
+        "avg": 570.78,
+        "p50_stdev": 5.02,
+        "p95_stdev": 11.38
+      },
+      "throughput_rps": 12.95
+    },
+    "ramp-up": {
+      "runs": 3,
+      "response_time_ms": {
+        "p50_avg": 324.36,
+        "p95_avg": 757.44,
+        "p99_avg": 757.44,
+        "avg": 414.83,
+        "p50_stdev": 6.68,
+        "p95_stdev": 4.26
+      },
+      "throughput_rps": 88.36
+    },
+    "steady-high": {
+      "runs": 3,
+      "response_time_ms": {
+        "p50_avg": 302.59,
+        "p95_avg": 728.51,
+        "p99_avg": 728.51,
+        "avg": 384.79,
+        "p50_stdev": 12.69,
+        "p95_stdev": 26.07
+      },
+      "throughput_rps": 170.52
+    },
+    "spike": {
+      "runs": 3,
+      "response_time_ms": {
+        "p50_avg": 303.07,
+        "p95_avg": 723.44,
+        "p99_avg": 723.44,
+        "avg": 375.01,
+        "p50_stdev": 5.88,
+        "p95_stdev": 38.72
+      },
+      "throughput_rps": 197.13
+    },
+    "stress": {
+      "runs": 3,
+      "response_time_ms": {
+        "p50_avg": 309.41,
+        "p95_avg": 716.96,
+        "p99_avg": 716.96,
+        "avg": 366.65,
+        "p50_stdev": 19.71,
+        "p95_stdev": 78.04
+      },
+      "throughput_rps": 544.3
+    },
+    "read-heavy": {
+      "runs": 3,
+      "response_time_ms": {
+        "p50_avg": 314.7,
+        "p95_avg": 1001.15,
+        "p99_avg": 1001.15,
+        "avg": 432.03,
+        "p50_stdev": 5.34,
+        "p95_stdev": 523.33
+      },
+      "throughput_rps": 161.01
+    },
+    "write-heavy": {
+      "runs": 3,
+      "response_time_ms": {
+        "p50_avg": 292.3,
+        "p95_avg": 818.37,
+        "p99_avg": 818.37,
+        "avg": 397.54,
+        "p50_stdev": 2.03,
+        "p95_stdev": 38.19
+      },
+      "throughput_rps": 166.4
+    }
+  }
+}

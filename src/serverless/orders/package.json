@@ -1,0 +1,10 @@
+{
+  "name": "orders-lambda",
+  "version": "1.0.0",
+  "description": "Orders service Lambda function",
+  "main": "index.js",
+  "dependencies": {
+    "aws-sdk": "^2.1500.0",
+    "uuid": "^9.0.0"
+  }
+}

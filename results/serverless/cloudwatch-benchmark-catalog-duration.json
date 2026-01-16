@@ -1,0 +1,2205 @@
+{
+    "Label": "Duration",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-01-14T13:11:00+05:30",
+            "Average": 29.72256505299463,
+            "Sum": 71958.3299933,
+            "Minimum": 9.24,
+            "Maximum": 1224.77,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:46:00+05:30",
+            "Average": 28.38531063959022,
+            "Sum": 85893.9499954,
+            "Minimum": 9.4,
+            "Maximum": 1236.78,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:56:00+05:30",
+            "Average": 30.888838075641623,
+            "Sum": 66194.7799961,
+            "Minimum": 9.66,
+            "Maximum": 715.68,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:09:00+05:30",
+            "Average": 28.26768157283545,
+            "Sum": 68888.33999299999,
+            "Minimum": 9.59,
+            "Maximum": 1056.85,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:10:00+05:30",
+            "Average": 30.49744384082107,
+            "Sum": 39372.1999985,
+            "Minimum": 10.12,
+            "Maximum": 332.4,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:48:00+05:30",
+            "Average": 28.099800594981716,
+            "Sum": 84552.29999029999,
+            "Minimum": 9.24,
+            "Maximum": 330.87,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:33:00+05:30",
+            "Average": 32.50924935521859,
+            "Sum": 63230.48999590016,
+            "Minimum": 9.87,
+            "Maximum": 684.33,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:40:00+05:30",
+            "Average": 32.16752784657239,
+            "Sum": 75079.00999389996,
+            "Minimum": 9.97,
+            "Maximum": 681.33,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:12:00+05:30",
+            "Average": 30.16186893131069,
+            "Sum": 24853.379999400007,
+            "Minimum": 10.05,
+            "Maximum": 384.14,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:25:00+05:30",
+            "Average": 30.68818869490413,
+            "Sum": 60823.98999329999,
+            "Minimum": 8.92,
+            "Maximum": 816.36,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:35:00+05:30",
+            "Average": 31.12391350651367,
+            "Sum": 58295.0899977001,
+            "Minimum": 9.59,
+            "Maximum": 345.42,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:38:00+05:30",
+            "Average": 30.715922431351938,
+            "Sum": 84745.22998809999,
+            "Minimum": 9.07,
+            "Maximum": 313.76,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:17:00+05:30",
+            "Average": 28.37248061795185,
+            "Sum": 69540.94999459999,
+            "Minimum": 9.84,
+            "Maximum": 347.12,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:49:00+05:30",
+            "Average": 946.96,
+            "Sum": 946.96,
+            "Minimum": 946.96,
+            "Maximum": 946.96,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:27:00+05:30",
+            "Average": 31.394046671052628,
+            "Sum": 63227.609995499995,
+            "Minimum": 10.2,
+            "Maximum": 1026.39,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:02:00+05:30",
+            "Average": 30.75773584664571,
+            "Sum": 58685.75999540001,
+            "Minimum": 10.15,
+            "Maximum": 380.62,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:01:00+05:30",
+            "Average": 30.650782769176033,
+            "Sum": 81837.5899937,
+            "Minimum": 10.04,
+            "Maximum": 1016.64,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:54:00+05:30",
+            "Average": 27.95160231476834,
+            "Sum": 57915.7199962,
+            "Minimum": 11.02,
+            "Maximum": 369.45,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:11:00+05:30",
+            "Average": 28.00516042642603,
+            "Sum": 62843.579996900015,
+            "Minimum": 10.06,
+            "Maximum": 354.36,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:04:00+05:30",
+            "Average": 31.544680061025907,
+            "Sum": 59650.98999539999,
+            "Minimum": 10.6,
+            "Maximum": 786.01,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:46:00+05:30",
+            "Average": 30.764434562268853,
+            "Sum": 86509.58998910002,
+            "Minimum": 9.72,
+            "Maximum": 334.7,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:18:00+05:30",
+            "Average": 32.825785535910235,
+            "Sum": 26326.27999980001,
+            "Minimum": 12.06,
+            "Maximum": 1047.4,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:25:00+05:30",
+            "Average": 31.171354433834978,
+            "Sum": 60067.199994,
+            "Minimum": 11.01,
+            "Maximum": 378.25,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:03:00+05:30",
+            "Average": 30.23298648527028,
+            "Sum": 44744.819998200015,
+            "Minimum": 9.9,
+            "Maximum": 321.62,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:56:00+05:30",
+            "Average": 27.260435554133327,
+            "Sum": 61335.979996799986,
+            "Minimum": 9.71,
+            "Maximum": 895.74,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:17:00+05:30",
+            "Average": 27.615282952660113,
+            "Sum": 81492.69999329999,
+            "Minimum": 9.8,
+            "Maximum": 361.48,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:10:00+05:30",
+            "Average": 31.176861922489536,
+            "Sum": 59610.15999579999,
+            "Minimum": 9.7,
+            "Maximum": 369.07,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:48:00+05:30",
+            "Average": 31.056635477893277,
+            "Sum": 89629.4499892,
+            "Minimum": 9.75,
+            "Maximum": 394.81,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:27:00+05:30",
+            "Average": 31.00978332265662,
+            "Sum": 65833.769994,
+            "Minimum": 9.62,
+            "Maximum": 826.31,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:20:00+05:30",
+            "Average": 31.17744604232616,
+            "Sum": 26001.989999300018,
+            "Minimum": 9.28,
+            "Maximum": 342.74,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:19:00+05:30",
+            "Average": 36.231875,
+            "Sum": 579.71,
+            "Minimum": 15.94,
+            "Maximum": 81.6,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:12:00+05:30",
+            "Average": 30.13067617363973,
+            "Sum": 57037.369996700014,
+            "Minimum": 9.74,
+            "Maximum": 343.1,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:04:00+05:30",
+            "Average": 29.402158107568386,
+            "Sum": 78474.35998910002,
+            "Minimum": 9.26,
+            "Maximum": 1156.54,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:53:00+05:30",
+            "Average": 34.27814671737452,
+            "Sum": 8878.039999800001,
+            "Minimum": 9.65,
+            "Maximum": 338.42,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:25:00+05:30",
+            "Average": 31.00883454557751,
+            "Sum": 29799.48999829999,
+            "Minimum": 10.47,
+            "Maximum": 1064.09,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:38:00+05:30",
+            "Average": 31.222564376502138,
+            "Sum": 58198.859997799984,
+            "Minimum": 9.39,
+            "Maximum": 505.99,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:27:00+05:30",
+            "Average": 28.96854424888338,
+            "Sum": 70045.93999380001,
+            "Minimum": 10.18,
+            "Maximum": 345.35,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:17:00+05:30",
+            "Average": 29.910172040698924,
+            "Sum": 55632.9199957,
+            "Minimum": 9.48,
+            "Maximum": 357.71,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:30:00+05:30",
+            "Average": 30.55149259634046,
+            "Sum": 74301.2299943,
+            "Minimum": 9.86,
+            "Maximum": 1137.64,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:19:00+05:30",
+            "Average": 33.805842696348314,
+            "Sum": 12034.8799999,
+            "Minimum": 17.49,
+            "Maximum": 121.24,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:51:00+05:30",
+            "Average": 31.384804621849195,
+            "Sum": 57026.189997899986,
+            "Minimum": 9.93,
+            "Maximum": 1052.29,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:22:00+05:30",
+            "Average": 36.08423986452701,
+            "Sum": 21361.869999799987,
+            "Minimum": 17.14,
+            "Maximum": 346.12,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:54:00+05:30",
+            "Average": 31.016082325975887,
+            "Sum": 87403.31999460005,
+            "Minimum": 10.03,
+            "Maximum": 375.07,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:43:00+05:30",
+            "Average": 31.558427141241445,
+            "Sum": 59992.56999549999,
+            "Minimum": 8.79,
+            "Maximum": 322.99,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:56:00+05:30",
+            "Average": 28.645765955617033,
+            "Sum": 67317.54999570003,
+            "Minimum": 9.51,
+            "Maximum": 902.48,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:28:00+05:30",
+            "Average": 29.324543209629635,
+            "Sum": 11876.439999900002,
+            "Minimum": 13.7,
+            "Maximum": 103.59,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:46:00+05:30",
+            "Average": 31.865412484225207,
+            "Sum": 57166.54999670002,
+            "Minimum": 11.03,
+            "Maximum": 337.87,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:35:00+05:30",
+            "Average": 29.245253417095732,
+            "Sum": 72703.69999489999,
+            "Minimum": 9.66,
+            "Maximum": 569.11,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:20:00+05:30",
+            "Average": 30.39106004971278,
+            "Sum": 58198.879995199975,
+            "Minimum": 10.31,
+            "Maximum": 365.41,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:09:00+05:30",
+            "Average": 27.99507440282738,
+            "Sum": 56438.0699961,
+            "Minimum": 9.71,
+            "Maximum": 329.62,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:19:00+05:30",
+            "Average": 28.14515029835671,
+            "Sum": 70222.1499944,
+            "Minimum": 9.56,
+            "Maximum": 379.41,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:12:00+05:30",
+            "Average": 28.572022334343835,
+            "Sum": 71630.0599922,
+            "Minimum": 9.71,
+            "Maximum": 905.33,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:11:00+05:30",
+            "Average": 41.16051792828686,
+            "Sum": 10331.29,
+            "Minimum": 20.42,
+            "Maximum": 279.39,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:04:00+05:30",
+            "Average": 29.26862250094637,
+            "Sum": 27834.459998399998,
+            "Minimum": 11.13,
+            "Maximum": 333.99,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:43:00+05:30",
+            "Average": 31.02698043151777,
+            "Sum": 58672.019996000105,
+            "Minimum": 10.85,
+            "Maximum": 582.27,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:45:00+05:30",
+            "Average": 33.0841484494991,
+            "Sum": 72652.78999510001,
+            "Minimum": 10.11,
+            "Maximum": 1043.44,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:38:00+05:30",
+            "Average": 28.26752132766053,
+            "Sum": 62951.76999669999,
+            "Minimum": 9.72,
+            "Maximum": 370.18,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:17:00+05:30",
+            "Average": 30.89372916625,
+            "Sum": 14828.9899998,
+            "Minimum": 13.88,
+            "Maximum": 370.51,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:35:00+05:30",
+            "Average": 32.29279910873678,
+            "Sum": 58030.15999839999,
+            "Minimum": 10.44,
+            "Maximum": 345.23,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:28:00+05:30",
+            "Average": 30.779936177319588,
+            "Sum": 62698.7299932,
+            "Minimum": 9.7,
+            "Maximum": 1027.95,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:30:00+05:30",
+            "Average": 31.900363635454543,
+            "Sum": 7018.079999799999,
+            "Minimum": 12.55,
+            "Maximum": 163.23,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:02:00+05:30",
+            "Average": 30.493636148728655,
+            "Sum": 131915.46997940016,
+            "Minimum": 9.51,
+            "Maximum": 1034.02,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:09:00+05:30",
+            "Average": 30.54141018504022,
+            "Sum": 56959.72999510001,
+            "Minimum": 9.12,
+            "Maximum": 358.45,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:01:00+05:30",
+            "Average": 27.929641907493366,
+            "Sum": 84235.799993,
+            "Minimum": 9.13,
+            "Maximum": 518.59,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:54:00+05:30",
+            "Average": 31.1662426661705,
+            "Sum": 69095.5599909,
+            "Minimum": 10.6,
+            "Maximum": 489.21,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:07:00+05:30",
+            "Average": 31.04923320676043,
+            "Sum": 136865.01997539998,
+            "Minimum": 9.85,
+            "Maximum": 361.01,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:45:00+05:30",
+            "Average": 29.735128635849684,
+            "Sum": 87837.56999029996,
+            "Minimum": 9.46,
+            "Maximum": 1056.11,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:20:00+05:30",
+            "Average": 30.789022734463504,
+            "Sum": 77188.07999530001,
+            "Minimum": 9.37,
+            "Maximum": 754.46,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:24:00+05:30",
+            "Average": 31.085623185120784,
+            "Sum": 64347.239993200026,
+            "Minimum": 10.71,
+            "Maximum": 610.36,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:09:00+05:30",
+            "Average": 31.033102808403964,
+            "Sum": 135521.5599643001,
+            "Minimum": 8.77,
+            "Maximum": 1048.21,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:47:00+05:30",
+            "Average": 27.706885081988798,
+            "Sum": 84145.80999399998,
+            "Minimum": 9.39,
+            "Maximum": 321.03,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:22:00+05:30",
+            "Average": 29.92683593603515,
+            "Sum": 61290.15999699999,
+            "Minimum": 8.66,
+            "Maximum": 360.31,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:26:00+05:30",
+            "Average": 30.64013006148075,
+            "Sum": 61249.61999290002,
+            "Minimum": 11.45,
+            "Maximum": 332.7,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:11:00+05:30",
+            "Average": 30.714999999606324,
+            "Sum": 15603.219999800012,
+            "Minimum": 12.76,
+            "Maximum": 1050.12,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:46:00+05:30",
+            "Average": 869.89,
+            "Sum": 1739.78,
+            "Minimum": 792.39,
+            "Maximum": 947.39,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:49:00+05:30",
+            "Average": 27.969432598261722,
+            "Sum": 85278.79999209999,
+            "Minimum": 9.43,
+            "Maximum": 383.58,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:53:00+05:30",
+            "Average": 28.525485768792937,
+            "Sum": 58134.93999680001,
+            "Minimum": 8.94,
+            "Maximum": 1042.48,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:28:00+05:30",
+            "Average": 30.24829625687563,
+            "Sum": 59831.1299961,
+            "Minimum": 10.31,
+            "Maximum": 303.6,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:13:00+05:30",
+            "Average": 29.622963446083602,
+            "Sum": 22691.18999970004,
+            "Minimum": 10.52,
+            "Maximum": 333.75,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:48:00+05:30",
+            "Average": 915.5050000000001,
+            "Sum": 3662.0200000000004,
+            "Minimum": 885.84,
+            "Maximum": 957.76,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:51:00+05:30",
+            "Average": 26.009781249999996,
+            "Sum": 8323.13,
+            "Minimum": 9.5,
+            "Maximum": 62.96,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:59:00+05:30",
+            "Average": 31.1178291571429,
+            "Sum": 105645.02998850014,
+            "Minimum": 9.49,
+            "Maximum": 818.33,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:37:00+05:30",
+            "Average": 29.618076062416105,
+            "Sum": 13239.279999899998,
+            "Minimum": 11.03,
+            "Maximum": 211.93,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:30:00+05:30",
+            "Average": 31.512124197042873,
+            "Sum": 63938.09999579999,
+            "Minimum": 11.52,
+            "Maximum": 426.92,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:08:00+05:30",
+            "Average": 303.93,
+            "Sum": 303.93,
+            "Minimum": 303.93,
+            "Maximum": 303.93,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:57:00+05:30",
+            "Average": 31.649709970125045,
+            "Sum": 134226.41998330032,
+            "Minimum": 9.64,
+            "Maximum": 501.02,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:01:00+05:30",
+            "Average": 30.224456993128943,
+            "Sum": 131083.46997920022,
+            "Minimum": 9.71,
+            "Maximum": 591.94,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:39:00+05:30",
+            "Average": 28.258857573175643,
+            "Sum": 56150.349997900004,
+            "Minimum": 9.26,
+            "Maximum": 338.81,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:32:00+05:30",
+            "Average": 32.86829556992791,
+            "Sum": 63830.22999679999,
+            "Minimum": 10.48,
+            "Maximum": 366.75,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:10:00+05:30",
+            "Average": 47.753043478260864,
+            "Sum": 3294.9599999999996,
+            "Minimum": 19.96,
+            "Maximum": 631.29,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:03:00+05:30",
+            "Average": 31.621725990187368,
+            "Sum": 135024.76997810006,
+            "Minimum": 9.89,
+            "Maximum": 1037.3,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:56:00+05:30",
+            "Average": 592.8066666666667,
+            "Sum": 1778.42,
+            "Minimum": 557.04,
+            "Maximum": 624.56,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:41:00+05:30",
+            "Average": 29.270123577607514,
+            "Sum": 59213.4599975,
+            "Minimum": 9.06,
+            "Maximum": 660.72,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:34:00+05:30",
+            "Average": 34.03540248368449,
+            "Sum": 62999.5299973,
+            "Minimum": 11.55,
+            "Maximum": 1088.46,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:12:00+05:30",
+            "Average": 38.746767675757575,
+            "Sum": 7671.859999799999,
+            "Minimum": 19.34,
+            "Maximum": 575.48,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:05:00+05:30",
+            "Average": 31.306607368564155,
+            "Sum": 96800.02998360037,
+            "Minimum": 9.61,
+            "Maximum": 376.65,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:43:00+05:30",
+            "Average": 27.66393991972138,
+            "Sum": 63544.06999560001,
+            "Minimum": 9.6,
+            "Maximum": 376.19,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:36:00+05:30",
+            "Average": 31.834173438482374,
+            "Sum": 58734.04999399998,
+            "Minimum": 9.91,
+            "Maximum": 453.0,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:14:00+05:30",
+            "Average": 38.51930191884817,
+            "Sum": 22071.5599995,
+            "Minimum": 9.68,
+            "Maximum": 1079.61,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:49:00+05:30",
+            "Average": 29.932708557746558,
+            "Sum": 55255.77999760015,
+            "Minimum": 11.04,
+            "Maximum": 347.63,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:03:00+05:30",
+            "Average": 29.73855401340579,
+            "Sum": 90286.24998469997,
+            "Minimum": 9.23,
+            "Maximum": 677.32,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:16:00+05:30",
+            "Average": 35.05890756268907,
+            "Sum": 20860.049999799998,
+            "Minimum": 11.5,
+            "Maximum": 253.46,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:02:00+05:30",
+            "Average": 27.53330032752475,
+            "Sum": 83425.8999924,
+            "Minimum": 9.08,
+            "Maximum": 379.7,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:20:00+05:30",
+            "Average": 35.469068964310345,
+            "Sum": 20572.0599993,
+            "Minimum": 12.92,
+            "Maximum": 273.52,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:06:00+05:30",
+            "Average": 28.30169168093306,
+            "Sum": 69763.66999349999,
+            "Minimum": 9.75,
+            "Maximum": 381.29,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:27:00+05:30",
+            "Average": 31.09926713687939,
+            "Sum": 26309.979997799965,
+            "Minimum": 11.1,
+            "Maximum": 316.84,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:26:00+05:30",
+            "Average": 29.839676212702358,
+            "Sum": 23961.259998799993,
+            "Minimum": 10.17,
+            "Maximum": 245.62,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:29:00+05:30",
+            "Average": 29.230336856521742,
+            "Sum": 74625.0499947,
+            "Minimum": 8.92,
+            "Maximum": 1040.24,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:40:00+05:30",
+            "Average": 32.96461413799244,
+            "Sum": 61083.4299977,
+            "Minimum": 11.45,
+            "Maximum": 357.18,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:33:00+05:30",
+            "Average": 28.951947996491942,
+            "Sum": 70150.56999549997,
+            "Minimum": 10.74,
+            "Maximum": 1186.28,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T17:04:00+05:30",
+            "Average": 202.98,
+            "Sum": 811.92,
+            "Minimum": 193.92,
+            "Maximum": 214.0,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:53:00+05:30",
+            "Average": 33.296457602322874,
+            "Sum": 114672.99998239997,
+            "Minimum": 10.48,
+            "Maximum": 915.64,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:07:00+05:30",
+            "Average": 29.552246921948914,
+            "Sum": 62473.449993,
+            "Minimum": 9.21,
+            "Maximum": 1366.42,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:24:00+05:30",
+            "Average": 36.54360406091371,
+            "Sum": 7199.09,
+            "Minimum": 10.23,
+            "Maximum": 277.64,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:10:00+05:30",
+            "Average": 27.86774013735498,
+            "Sum": 60054.97999599998,
+            "Minimum": 8.84,
+            "Maximum": 355.16,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:44:00+05:30",
+            "Average": 31.79689729486487,
+            "Sum": 58824.25999550001,
+            "Minimum": 9.1,
+            "Maximum": 476.44,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:41:00+05:30",
+            "Average": 30.36264522723029,
+            "Sum": 58539.17999809999,
+            "Minimum": 10.31,
+            "Maximum": 469.03,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:55:00+05:30",
+            "Average": 28.376556601132073,
+            "Sum": 60158.2999944,
+            "Minimum": 9.51,
+            "Maximum": 331.25,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:48:00+05:30",
+            "Average": 32.387376092128285,
+            "Sum": 55544.34999800001,
+            "Minimum": 10.13,
+            "Maximum": 1053.03,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:15:00+05:30",
+            "Average": 32.41867438815957,
+            "Sum": 25189.30999959999,
+            "Minimum": 10.78,
+            "Maximum": 656.47,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T17:12:00+05:30",
+            "Average": 104.83,
+            "Sum": 314.49,
+            "Minimum": 102.34,
+            "Maximum": 108.49,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:28:00+05:30",
+            "Average": 33.15105263105263,
+            "Sum": 18896.0999997,
+            "Minimum": 10.1,
+            "Maximum": 847.71,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:21:00+05:30",
+            "Average": 29.37364451039544,
+            "Sum": 72053.54998400001,
+            "Minimum": 9.19,
+            "Maximum": 1026.15,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:14:00+05:30",
+            "Average": 27.982820768308205,
+            "Sum": 83528.7199934,
+            "Minimum": 9.15,
+            "Maximum": 1029.61,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:59:00+05:30",
+            "Average": 27.664739234406728,
+            "Sum": 79038.15999270002,
+            "Minimum": 8.29,
+            "Maximum": 376.29,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:52:00+05:30",
+            "Average": 32.41417509626044,
+            "Sum": 73677.4199938,
+            "Minimum": 10.92,
+            "Maximum": 799.46,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:45:00+05:30",
+            "Average": 31.412709879118005,
+            "Sum": 59118.71999250008,
+            "Minimum": 10.6,
+            "Maximum": 397.57,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:19:00+05:30",
+            "Average": 31.252719406056826,
+            "Sum": 25283.44999949997,
+            "Minimum": 12.2,
+            "Maximum": 340.26,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:23:00+05:30",
+            "Average": 28.913966941528923,
+            "Sum": 13994.359999699998,
+            "Minimum": 11.18,
+            "Maximum": 286.02,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:32:00+05:30",
+            "Average": 32.3116252205151,
+            "Sum": 36382.8899983,
+            "Minimum": 10.67,
+            "Maximum": 319.18,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:25:00+05:30",
+            "Average": 29.986866357891703,
+            "Sum": 52057.1999973,
+            "Minimum": 9.38,
+            "Maximum": 351.15,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:18:00+05:30",
+            "Average": 28.246760041614454,
+            "Sum": 76633.45999290001,
+            "Minimum": 9.09,
+            "Maximum": 964.66,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:21:00+05:30",
+            "Average": 29.62725813110629,
+            "Sum": 68290.8299922,
+            "Minimum": 9.85,
+            "Maximum": 1059.81,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:31:00+05:30",
+            "Average": 32.08932503192915,
+            "Sum": 67034.5999917,
+            "Minimum": 10.64,
+            "Maximum": 1050.9,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:34:00+05:30",
+            "Average": 34.337660837966645,
+            "Sum": 86462.22999,
+            "Minimum": 9.77,
+            "Maximum": 932.57,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:06:00+05:30",
+            "Average": 32.08246746463751,
+            "Sum": 138082.93996779984,
+            "Minimum": 9.25,
+            "Maximum": 1310.94,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:13:00+05:30",
+            "Average": 27.82337064854058,
+            "Sum": 69586.24999199998,
+            "Minimum": 9.52,
+            "Maximum": 345.69,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:23:00+05:30",
+            "Average": 30.081480956182407,
+            "Sum": 63983.30999379998,
+            "Minimum": 9.12,
+            "Maximum": 373.14,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:58:00+05:30",
+            "Average": 30.68576178416873,
+            "Sum": 61831.80999509999,
+            "Minimum": 9.69,
+            "Maximum": 328.89,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:36:00+05:30",
+            "Average": 33.875376661000004,
+            "Sum": 101626.12998300002,
+            "Minimum": 10.28,
+            "Maximum": 831.22,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:08:00+05:30",
+            "Average": 31.05044917697372,
+            "Sum": 136870.37997210017,
+            "Minimum": 10.02,
+            "Maximum": 748.13,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:47:00+05:30",
+            "Average": 935.1566666666666,
+            "Sum": 2805.47,
+            "Minimum": 917.41,
+            "Maximum": 954.92,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:15:00+05:30",
+            "Average": 28.653729727702704,
+            "Sum": 21203.7599985,
+            "Minimum": 10.12,
+            "Maximum": 347.59,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:50:00+05:30",
+            "Average": 28.63372195288461,
+            "Sum": 71469.76999439999,
+            "Minimum": 9.95,
+            "Maximum": 1034.36,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:00:00+05:30",
+            "Average": 31.2766231868599,
+            "Sum": 64742.6099968,
+            "Minimum": 8.9,
+            "Maximum": 632.22,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:39:00+05:30",
+            "Average": 31.65961410997795,
+            "Sum": 57430.5399955,
+            "Minimum": 10.29,
+            "Maximum": 374.35,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:14:00+05:30",
+            "Average": 30.657632508362752,
+            "Sum": 26028.329999599977,
+            "Minimum": 9.18,
+            "Maximum": 388.35,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:42:00+05:30",
+            "Average": 30.685587300952378,
+            "Sum": 9665.9599998,
+            "Minimum": 11.94,
+            "Maximum": 293.01,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:52:00+05:30",
+            "Average": 28.456892627024555,
+            "Sum": 62548.24999419997,
+            "Minimum": 9.44,
+            "Maximum": 892.87,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:37:00+05:30",
+            "Average": 30.02301999815001,
+            "Sum": 60046.039996300016,
+            "Minimum": 10.77,
+            "Maximum": 351.74,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:13:00+05:30",
+            "Average": 29.289948752818443,
+            "Sum": 80020.13999269999,
+            "Minimum": 8.9,
+            "Maximum": 1268.34,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:06:00+05:30",
+            "Average": 30.25907309147247,
+            "Sum": 57129.12999670002,
+            "Minimum": 9.08,
+            "Maximum": 384.81,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:44:00+05:30",
+            "Average": 30.331137929367816,
+            "Sum": 52776.1799971,
+            "Minimum": 9.37,
+            "Maximum": 302.45,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:23:00+05:30",
+            "Average": 30.571268920124663,
+            "Sum": 68663.0699946,
+            "Minimum": 10.34,
+            "Maximum": 343.31,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:16:00+05:30",
+            "Average": 31.973999999682558,
+            "Sum": 10071.809999900006,
+            "Minimum": 10.76,
+            "Maximum": 353.58,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:15:00+05:30",
+            "Average": 27.74621293625338,
+            "Sum": 82350.75999480003,
+            "Minimum": 8.83,
+            "Maximum": 347.98,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:08:00+05:30",
+            "Average": 31.073023714229247,
+            "Sum": 62891.7999976,
+            "Minimum": 9.85,
+            "Maximum": 1023.9,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:05:00+05:30",
+            "Average": 30.119125350302298,
+            "Sum": 74725.5499941,
+            "Minimum": 9.24,
+            "Maximum": 1019.86,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:58:00+05:30",
+            "Average": 28.231645809655983,
+            "Sum": 72216.5499811,
+            "Minimum": 9.64,
+            "Maximum": 1040.33,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:50:00+05:30",
+            "Average": 30.029316204042306,
+            "Sum": 79487.59999209999,
+            "Minimum": 10.1,
+            "Maximum": 870.2,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:29:00+05:30",
+            "Average": 30.358346714690594,
+            "Sum": 64268.61999499999,
+            "Minimum": 10.19,
+            "Maximum": 465.12,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:22:00+05:30",
+            "Average": 31.938478964401288,
+            "Sum": 9868.989999999998,
+            "Minimum": 11.1,
+            "Maximum": 664.91,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:07:00+05:30",
+            "Average": 29.1432776594572,
+            "Sum": 69798.1499944,
+            "Minimum": 9.8,
+            "Maximum": 344.0,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:00:00+05:30",
+            "Average": 28.024051834940956,
+            "Sum": 85417.30999290003,
+            "Minimum": 9.99,
+            "Maximum": 379.16,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:18:00+05:30",
+            "Average": 31.878658536585363,
+            "Sum": 5228.099999999999,
+            "Minimum": 10.27,
+            "Maximum": 86.82,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:50:00+05:30",
+            "Average": 30.74450925131792,
+            "Sum": 54817.459995099845,
+            "Minimum": 9.47,
+            "Maximum": 1051.83,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:39:00+05:30",
+            "Average": 34.49757864876405,
+            "Sum": 61405.68999480001,
+            "Minimum": 9.89,
+            "Maximum": 737.61,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:52:00+05:30",
+            "Average": 31.336816791832064,
+            "Sum": 41051.229997300004,
+            "Minimum": 9.81,
+            "Maximum": 1059.65,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:24:00+05:30",
+            "Average": 30.45988777917705,
+            "Sum": 24428.829998899993,
+            "Minimum": 10.38,
+            "Maximum": 298.76,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:13:00+05:30",
+            "Average": 29.672638887210642,
+            "Sum": 51274.31999709999,
+            "Minimum": 12.35,
+            "Maximum": 389.69,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T17:03:00+05:30",
+            "Average": 203.27,
+            "Sum": 203.27,
+            "Minimum": 203.27,
+            "Maximum": 203.27,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:31:00+05:30",
+            "Average": 29.155797098592135,
+            "Sum": 70411.2499931,
+            "Minimum": 9.58,
+            "Maximum": 950.47,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:16:00+05:30",
+            "Average": 31.447900612897822,
+            "Sum": 56323.1899977,
+            "Minimum": 10.88,
+            "Maximum": 861.64,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:05:00+05:30",
+            "Average": 28.958636363636366,
+            "Sum": 5096.72,
+            "Minimum": 9.53,
+            "Maximum": 139.94,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:57:00+05:30",
+            "Average": 29.31609320007007,
+            "Sum": 83668.12999299998,
+            "Minimum": 9.62,
+            "Maximum": 570.42,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:08:00+05:30",
+            "Average": 27.741259914512362,
+            "Sum": 59449.519996799994,
+            "Minimum": 9.33,
+            "Maximum": 347.05,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:42:00+05:30",
+            "Average": 31.56731465980231,
+            "Sum": 57484.079995500004,
+            "Minimum": 9.63,
+            "Maximum": 230.47,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:00:00+05:30",
+            "Average": 31.727004718356955,
+            "Sum": 87280.98998019999,
+            "Minimum": 10.01,
+            "Maximum": 1041.73,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:21:00+05:30",
+            "Average": 30.30855555444445,
+            "Sum": 2727.7699999000006,
+            "Minimum": 16.08,
+            "Maximum": 129.48,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:34:00+05:30",
+            "Average": 29.29395776085257,
+            "Sum": 74904.64999450003,
+            "Minimum": 9.11,
+            "Maximum": 1044.34,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T17:06:00+05:30",
+            "Average": 206.365,
+            "Sum": 412.73,
+            "Minimum": 203.39,
+            "Maximum": 209.34,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:23:00+05:30",
+            "Average": 34.050733944770634,
+            "Sum": 18557.649999899997,
+            "Minimum": 9.89,
+            "Maximum": 268.96,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:55:00+05:30",
+            "Average": 33.44738823396077,
+            "Sum": 42645.419998299985,
+            "Minimum": 11.66,
+            "Maximum": 827.02,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:26:00+05:30",
+            "Average": 34.33401088856625,
+            "Sum": 18918.0399996,
+            "Minimum": 12.11,
+            "Maximum": 398.61,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:58:00+05:30",
+            "Average": 32.63460382445356,
+            "Sum": 23888.529999500006,
+            "Minimum": 13.36,
+            "Maximum": 1035.12,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:05:00+05:30",
+            "Average": 31.72132542387829,
+            "Sum": 61507.64999690001,
+            "Minimum": 9.98,
+            "Maximum": 1070.23,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:07:00+05:30",
+            "Average": 640.52,
+            "Sum": 640.52,
+            "Minimum": 640.52,
+            "Maximum": 640.52,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:57:00+05:30",
+            "Average": 28.680876579066723,
+            "Sum": 65765.2499958,
+            "Minimum": 10.25,
+            "Maximum": 356.74,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:31:00+05:30",
+            "Average": 31.743354261433804,
+            "Sum": 60661.5499936,
+            "Minimum": 9.88,
+            "Maximum": 684.85,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:24:00+05:30",
+            "Average": 30.62605142121213,
+            "Sum": 66703.53999540002,
+            "Minimum": 10.05,
+            "Maximum": 360.54,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:21:00+05:30",
+            "Average": 29.407683485665103,
+            "Sum": 25643.49999949997,
+            "Minimum": 10.26,
+            "Maximum": 292.55,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:42:00+05:30",
+            "Average": 29.55939981696751,
+            "Sum": 65503.6299944,
+            "Minimum": 9.25,
+            "Maximum": 1046.86,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T17:14:00+05:30",
+            "Average": 112.63333333333334,
+            "Sum": 337.90000000000003,
+            "Minimum": 108.26,
+            "Maximum": 118.92,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:23:00+05:30",
+            "Average": 28.031058868075846,
+            "Sum": 70946.60999509996,
+            "Minimum": 9.29,
+            "Maximum": 355.59,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:55:00+05:30",
+            "Average": 627.19,
+            "Sum": 1881.5700000000002,
+            "Minimum": 621.89,
+            "Maximum": 634.72,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:16:00+05:30",
+            "Average": 27.65589795615646,
+            "Sum": 81308.33999109999,
+            "Minimum": 8.83,
+            "Maximum": 467.97,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:15:00+05:30",
+            "Average": 37.84365646207483,
+            "Sum": 22252.0699997,
+            "Minimum": 11.17,
+            "Maximum": 581.31,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:08:00+05:30",
+            "Average": 29.71576031115915,
+            "Sum": 75626.60999190004,
+            "Minimum": 9.28,
+            "Maximum": 356.92,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:47:00+05:30",
+            "Average": 30.397879817630354,
+            "Sum": 53621.859998299944,
+            "Minimum": 13.35,
+            "Maximum": 368.06,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:49:00+05:30",
+            "Average": 29.5382643402687,
+            "Sum": 81348.3799931,
+            "Minimum": 8.67,
+            "Maximum": 577.62,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:57:00+05:30",
+            "Average": 30.834572124107574,
+            "Sum": 63056.699993799986,
+            "Minimum": 9.09,
+            "Maximum": 961.89,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:32:00+05:30",
+            "Average": 29.940355553481478,
+            "Sum": 60629.21999579999,
+            "Minimum": 10.07,
+            "Maximum": 331.31,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:35:00+05:30",
+            "Average": 33.33954721991511,
+            "Sum": 94250.89999070003,
+            "Minimum": 9.08,
+            "Maximum": 1049.07,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:10:00+05:30",
+            "Average": 28.274755845096433,
+            "Sum": 68905.5799945,
+            "Minimum": 9.58,
+            "Maximum": 335.3,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:55:00+05:30",
+            "Average": 32.28875807039244,
+            "Sum": 64997.26999569998,
+            "Minimum": 11.05,
+            "Maximum": 375.8,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:59:00+05:30",
+            "Average": 31.076875311116673,
+            "Sum": 62060.5199963,
+            "Minimum": 10.43,
+            "Maximum": 323.37,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:34:00+05:30",
+            "Average": 31.648936056918252,
+            "Sum": 60386.16999660002,
+            "Minimum": 9.2,
+            "Maximum": 1037.76,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:37:00+05:30",
+            "Average": 32.38554881970777,
+            "Sum": 90873.84998810002,
+            "Minimum": 9.26,
+            "Maximum": 532.28,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:12:00+05:30",
+            "Average": 29.972488795274952,
+            "Sum": 73582.4599924,
+            "Minimum": 9.28,
+            "Maximum": 1147.59,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:01:00+05:30",
+            "Average": 31.265756436319737,
+            "Sum": 58279.36999729999,
+            "Minimum": 9.33,
+            "Maximum": 963.95,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:36:00+05:30",
+            "Average": 30.243732740285978,
+            "Sum": 61334.289997299966,
+            "Minimum": 10.35,
+            "Maximum": 314.31,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:39:00+05:30",
+            "Average": 31.299260533333335,
+            "Sum": 81691.069992,
+            "Minimum": 9.25,
+            "Maximum": 516.52,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:14:00+05:30",
+            "Average": 29.461363045930234,
+            "Sum": 45606.1899951,
+            "Minimum": 9.97,
+            "Maximum": 707.98,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:03:00+05:30",
+            "Average": 31.37793642308495,
+            "Sum": 60214.25999590002,
+            "Minimum": 10.27,
+            "Maximum": 348.68,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:38:00+05:30",
+            "Average": 31.47330530557022,
+            "Sum": 59893.69999650013,
+            "Minimum": 9.7,
+            "Maximum": 358.79,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:41:00+05:30",
+            "Average": 32.0612838414847,
+            "Sum": 36710.16999849999,
+            "Minimum": 9.78,
+            "Maximum": 283.29,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:16:00+05:30",
+            "Average": 28.94931277281938,
+            "Sum": 65714.93999429999,
+            "Minimum": 9.53,
+            "Maximum": 360.04,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:47:00+05:30",
+            "Average": 31.684777412377844,
+            "Sum": 58363.35999359999,
+            "Minimum": 13.39,
+            "Maximum": 541.68,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:40:00+05:30",
+            "Average": 31.36565217026294,
+            "Sum": 58434.20999319986,
+            "Minimum": 11.58,
+            "Maximum": 694.88,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:25:00+05:30",
+            "Average": 33.47531055900622,
+            "Sum": 10779.050000000003,
+            "Minimum": 11.44,
+            "Maximum": 115.23,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:18:00+05:30",
+            "Average": 28.113676528131336,
+            "Sum": 69356.4399949,
+            "Minimum": 9.1,
+            "Maximum": 361.63,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:29:00+05:30",
+            "Average": 31.36829351501706,
+            "Sum": 18381.8199998,
+            "Minimum": 9.7,
+            "Maximum": 241.64,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:22:00+05:30",
+            "Average": 29.6168091513817,
+            "Sum": 68592.52999460002,
+            "Minimum": 9.14,
+            "Maximum": 1053.09,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:42:00+05:30",
+            "Average": 31.18840523637356,
+            "Sum": 57105.96998779999,
+            "Minimum": 10.72,
+            "Maximum": 1032.61,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:49:00+05:30",
+            "Average": 32.25572079663817,
+            "Sum": 56608.789998099994,
+            "Minimum": 10.97,
+            "Maximum": 1035.51,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:27:00+05:30",
+            "Average": 33.21078098438031,
+            "Sum": 19561.1499998,
+            "Minimum": 9.86,
+            "Maximum": 293.64,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:20:00+05:30",
+            "Average": 28.80637978369521,
+            "Sum": 72966.55999209997,
+            "Minimum": 9.67,
+            "Maximum": 1061.46,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:31:00+05:30",
+            "Average": 33.22016620443214,
+            "Sum": 11992.479999800002,
+            "Minimum": 15.93,
+            "Maximum": 271.19,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:24:00+05:30",
+            "Average": 30.37520682081023,
+            "Sum": 71229.85999479999,
+            "Minimum": 8.8,
+            "Maximum": 588.17,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T17:13:00+05:30",
+            "Average": 102.655,
+            "Sum": 410.62,
+            "Minimum": 98.38,
+            "Maximum": 106.61,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:44:00+05:30",
+            "Average": 31.75887061266443,
+            "Sum": 57928.17999749992,
+            "Minimum": 9.23,
+            "Maximum": 1028.21,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:51:00+05:30",
+            "Average": 32.01944905627459,
+            "Sum": 73228.47999169999,
+            "Minimum": 9.66,
+            "Maximum": 1153.36,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:33:00+05:30",
+            "Average": 33.311828567257145,
+            "Sum": 58295.6999927,
+            "Minimum": 9.14,
+            "Maximum": 649.86,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:26:00+05:30",
+            "Average": 29.178726591011237,
+            "Sum": 15581.439999600001,
+            "Minimum": 10.33,
+            "Maximum": 103.83,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:46:00+05:30",
+            "Average": 30.40813531188117,
+            "Sum": 55281.98999699997,
+            "Minimum": 11.57,
+            "Maximum": 313.21,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:53:00+05:30",
+            "Average": 32.200338905151376,
+            "Sum": 71259.3499971,
+            "Minimum": 10.02,
+            "Maximum": 618.51,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:28:00+05:30",
+            "Average": 28.228367667868458,
+            "Sum": 71248.39999369999,
+            "Minimum": 9.56,
+            "Maximum": 319.53,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:17:00+05:30",
+            "Average": 34.902582322010396,
+            "Sum": 20138.7899998,
+            "Minimum": 10.15,
+            "Maximum": 329.65,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:14:00+05:30",
+            "Average": 31.259351440077598,
+            "Sum": 56391.86999789999,
+            "Minimum": 10.36,
+            "Maximum": 1023.99,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:48:00+05:30",
+            "Average": 30.58860424888005,
+            "Sum": 53254.75999730016,
+            "Minimum": 10.22,
+            "Maximum": 1038.37,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:52:00+05:30",
+            "Average": 32.341884816230376,
+            "Sum": 6177.299999900001,
+            "Minimum": 11.89,
+            "Maximum": 335.91,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:55:00+05:30",
+            "Average": 29.383327431681412,
+            "Sum": 49804.739996699995,
+            "Minimum": 9.87,
+            "Maximum": 343.41,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:41:00+05:30",
+            "Average": 32.009488233647055,
+            "Sum": 54416.1299972,
+            "Minimum": 10.51,
+            "Maximum": 437.77,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:54:00+05:30",
+            "Average": 30.013153070119163,
+            "Sum": 32744.349999500006,
+            "Minimum": 9.92,
+            "Maximum": 410.34,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:15:00+05:30",
+            "Average": 30.816071036830607,
+            "Sum": 56393.40999740001,
+            "Minimum": 9.88,
+            "Maximum": 686.84,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T17:05:00+05:30",
+            "Average": 211.71666666666667,
+            "Sum": 635.15,
+            "Minimum": 210.39,
+            "Maximum": 213.49,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:19:00+05:30",
+            "Average": 30.585020526862166,
+            "Sum": 52147.45999829999,
+            "Minimum": 9.28,
+            "Maximum": 333.18,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:32:00+05:30",
+            "Average": 28.222603287645406,
+            "Sum": 70358.9499961,
+            "Minimum": 9.77,
+            "Maximum": 351.73,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:18:00+05:30",
+            "Average": 31.668341734173666,
+            "Sum": 56527.98999549999,
+            "Minimum": 10.71,
+            "Maximum": 1471.19,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:21:00+05:30",
+            "Average": 34.73777192912281,
+            "Sum": 19800.5299996,
+            "Minimum": 10.06,
+            "Maximum": 436.69,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:56:00+05:30",
+            "Average": 32.13632553236865,
+            "Sum": 138796.78997430022,
+            "Minimum": 9.31,
+            "Maximum": 396.24,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:59:00+05:30",
+            "Average": 29.674891627008996,
+            "Sum": 88994.99998939998,
+            "Minimum": 9.95,
+            "Maximum": 493.77,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:45:00+05:30",
+            "Average": 32.50984464758343,
+            "Sum": 56502.109997499996,
+            "Minimum": 10.27,
+            "Maximum": 313.56,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:58:00+05:30",
+            "Average": 28.998074251387933,
+            "Sum": 83572.44999250003,
+            "Minimum": 8.91,
+            "Maximum": 930.2,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:09:00+05:30",
+            "Average": 230.34,
+            "Sum": 230.34,
+            "Minimum": 230.34,
+            "Maximum": 230.34,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:02:00+05:30",
+            "Average": 30.063860043528987,
+            "Sum": 79909.73999570005,
+            "Minimum": 9.35,
+            "Maximum": 372.77,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:43:00+05:30",
+            "Average": 31.33741472028726,
+            "Sum": 34909.87999840001,
+            "Minimum": 9.22,
+            "Maximum": 383.31,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:36:00+05:30",
+            "Average": 28.31099347461114,
+            "Sum": 56423.8099949,
+            "Minimum": 9.27,
+            "Maximum": 328.87,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:29:00+05:30",
+            "Average": 31.140852555616856,
+            "Sum": 62094.85999590001,
+            "Minimum": 9.75,
+            "Maximum": 1207.32,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:22:00+05:30",
+            "Average": 33.32462433687831,
+            "Sum": 62983.5399967,
+            "Minimum": 11.56,
+            "Maximum": 640.83,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:00:00+05:30",
+            "Average": 30.562092703442893,
+            "Sum": 135817.9399741002,
+            "Minimum": 9.58,
+            "Maximum": 423.98,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:07:00+05:30",
+            "Average": 31.025264748209786,
+            "Sum": 61523.0999957,
+            "Minimum": 10.81,
+            "Maximum": 372.27,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:06:00+05:30",
+            "Average": 29.3992759274364,
+            "Sum": 75115.1499946,
+            "Minimum": 9.65,
+            "Maximum": 341.84,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:13:00+05:30",
+            "Average": 38.874186600239234,
+            "Sum": 16249.4099989,
+            "Minimum": 16.04,
+            "Maximum": 599.93,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:47:00+05:30",
+            "Average": 30.475089439074008,
+            "Sum": 86884.4799908,
+            "Minimum": 8.9,
+            "Maximum": 316.52,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:40:00+05:30",
+            "Average": 28.481965971975427,
+            "Sum": 60267.8399967,
+            "Minimum": 9.31,
+            "Maximum": 307.39,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:33:00+05:30",
+            "Average": 31.14599493453165,
+            "Sum": 61513.33999570001,
+            "Minimum": 11.02,
+            "Maximum": 368.11,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:26:00+05:30",
+            "Average": 30.839911959243913,
+            "Sum": 59551.869993299995,
+            "Minimum": 9.37,
+            "Maximum": 355.04,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T12:51:00+05:30",
+            "Average": 29.700799845273625,
+            "Sum": 77608.18999569998,
+            "Minimum": 8.98,
+            "Maximum": 338.3,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T13:44:00+05:30",
+            "Average": 28.66075701823362,
+            "Sum": 70419.4799938,
+            "Minimum": 9.32,
+            "Maximum": 332.47,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T14:37:00+05:30",
+            "Average": 32.453030784235665,
+            "Sum": 61141.50999749999,
+            "Minimum": 10.24,
+            "Maximum": 344.18,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:30:00+05:30",
+            "Average": 32.40621741008361,
+            "Sum": 65881.83999469999,
+            "Minimum": 9.84,
+            "Maximum": 363.06,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T15:11:00+05:30",
+            "Average": 31.37465273900784,
+            "Sum": 60082.45999520001,
+            "Minimum": 9.41,
+            "Maximum": 345.05,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:04:00+05:30",
+            "Average": 31.806244897244916,
+            "Sum": 31170.11999930002,
+            "Minimum": 10.79,
+            "Maximum": 302.92,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-01-14T16:57:00+05:30",
+            "Average": 615.4725,
+            "Sum": 2461.89,
+            "Minimum": 600.55,
+            "Maximum": 641.26,
+            "Unit": "Milliseconds"
+        }
+    ]
+}

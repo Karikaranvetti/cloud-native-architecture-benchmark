@@ -1,0 +1,59 @@
+{
+    "architecture": "serverless",
+    "endpoint": "https://ksa6tmatsf.execute-api.us-east-1.amazonaws.com/prod",
+    "region": "us-east-1",
+    "deployed_at": "2026-01-14T06:37:39Z",
+    "aws_account": "883197751946",
+    "stack_name": "cloud-benchmark-serverless",
+    "components": {
+        "api_gateway": {
+            "type": "REST API",
+            "stage": "prod"
+        },
+        "lambda_functions": [
+            {
+                "name": "benchmark-catalog",
+                "memory": 256,
+                "runtime": "nodejs20.x",
+                "handler": "index.handler"
+            },
+            {
+                "name": "benchmark-cart",
+                "memory": 256,
+                "runtime": "nodejs20.x",
+                "handler": "index.handler"
+            },
+            {
+                "name": "benchmark-orders",
+                "memory": 256,
+                "runtime": "nodejs20.x",
+                "handler": "index.handler"
+            }
+        ],
+        "dynamodb_tables": [
+            "benchmark-products",
+            "benchmark-carts",
+            "benchmark-orders"
+        ]
+    },
+    "benchmark": {
+        "start_time": "2026-01-14T06:40:43Z",
+        "end_time": "2026-01-14T10:58:30Z",
+        "duration_hours": 4.3,
+        "scenarios_run": 7,
+        "repetitions_per_scenario": 3,
+        "total_runs": 21
+    },
+    "cold_start_test": {
+        "completed_at": "2026-01-14T11:50:00Z",
+        "memory_configs_tested": [128, 256, 512, 1024],
+        "samples_per_config": 10,
+        "results": {
+            "cart_init_ms": 560.75,
+            "catalog_init_ms": 698.18,
+            "orders_init_ms": 720.41,
+            "mean_init_ms": 659.78
+        }
+    },
+    "cost": "Free tier (Lambda, API Gateway, DynamoDB)"
+}

@@ -1,0 +1,49 @@
+{
+  "benchmark_window": {
+    "start": "2026-01-15T18:34:51Z",
+    "end": "2026-01-15T22:52:30Z",
+    "duration_hours": 4.3
+  },
+  "nodes": [
+    {
+      "instance_id": "i-05e3c9f4ddbc46efa",
+      "role": "primary",
+      "internal_ip": "172.31.2.39",
+      "workloads": ["istio-ingressgateway", "catalog-service", "cart-service", "order-service", "istiod"],
+      "metrics": {
+        "cpu_utilization": {
+          "average": 37.08,
+          "maximum": 97.68,
+          "minimum": 3.77,
+          "unit": "percent"
+        },
+        "network_in": {
+          "total_gb": 1.29
+        },
+        "network_out": {
+          "total_gb": 3.68
+        }
+      }
+    },
+    {
+      "instance_id": "i-0c37005c0d87f4a4f",
+      "role": "secondary",
+      "internal_ip": "172.31.31.117",
+      "workloads": ["minimal - mostly idle"],
+      "metrics": {
+        "cpu_utilization": {
+          "average": 2.94,
+          "maximum": 5.07,
+          "minimum": 1.83,
+          "unit": "percent"
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "load_distribution": "Highly uneven - Node 1 handled 97% of load, Node 2 was idle (3%)",
+    "reason": "Kubernetes scheduler placed all workloads on Node 1. With only 1 replica per service, no distribution occurs.",
+    "peak_cpu_during": "stress test (500 VUs)",
+    "network_traffic_note": "3.68 GB out vs 1.29 GB in due to mTLS encryption overhead and Envoy sidecar responses"
+  }
+}

@@ -1,0 +1,23 @@
+{
+    "architecture": "microservices",
+    "instance_id": "i-0e1957f0c9615451c",
+    "instance_type": "t3.micro",
+    "benchmark_duration": "4h 23m",
+    "metrics": {
+        "cpu_utilization": {
+            "average_percent": 8.94,
+            "maximum_percent": 20.50,
+            "minimum_percent": 6.07
+        },
+        "network": {
+            "total_in_gb": 0.23,
+            "total_out_gb": 0.74
+        },
+        "cpu_credits": {
+            "total_used": 46.71,
+            "balance_avg": 3.42,
+            "balance_min": 1.04
+        }
+    },
+    "collected_at": "2026-01-13T04:39:00Z"
+}
