@@ -12,7 +12,7 @@ export DOCKER_HUB_USER="karikaranmsc"
 
 # Project paths
 export PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../" && pwd)"
-export RESULTS_DIR="$PROJECT_ROOT/results"
+export RESULTS_DIR="${RESULTS_DIR:-$PROJECT_ROOT/results}"   # override with RESULTS_DIR=... to keep original results untouched
 
 # Resource naming
 export PROJECT_PREFIX="benchmark"

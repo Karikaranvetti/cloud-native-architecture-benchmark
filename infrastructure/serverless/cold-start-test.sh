@@ -16,7 +16,8 @@ echo "=============================================="
 echo ""
 
 # Memory configurations to test (MB)
-MEMORY_CONFIGS=(128 256 512 1024)
+# Nov 2026: overridable, e.g. COLD_START_MEMORY="256 512 1024" to resume after an interruption
+MEMORY_CONFIGS=(${COLD_START_MEMORY:-128 256 512 1024})
 
 # Number of cold start samples per configuration
 SAMPLES=10
@@ -39,18 +40,38 @@ echo "Samples per config: $SAMPLES"
 echo ""
 
 # Create results directory
-COLD_START_DIR="$RESULTS_DIR/serverless/cold-start"
+# Nov 2026 fix: export so the summary step below writes HERE (it previously fell back to the
+# January folder results/serverless/cold-start and would have overwritten it).
+export COLD_START_DIR="$RESULTS_DIR/serverless/cold-start"
+if [ -f "$COLD_START_DIR/summary.json" ]; then
+    echo "[ABORT] $COLD_START_DIR already contains results (summary.json). Refusing to overwrite."
+    echo "        Set RESULTS_DIR to a new folder, e.g. RESULTS_DIR=\$PWD/results-rerun"
+    exit 1
+fi
 mkdir -p "$COLD_START_DIR"
 
 # Function to force cold start by updating function configuration
+# Nov 2026 fix: setting the SAME memory size again does not create a new function version, so
+# samples 2..N at one memory size were warm. We now also change a harmless env var (COLD_START_NONCE)
+# on every sample, merged with the function's existing env vars, which always forces a new container.
 force_cold_start() {
     local func_name=$1
     local memory=$2
 
-    # Update memory configuration (this invalidates existing containers)
+    local env_json
+    env_json=$(aws lambda get-function-configuration \
+        --function-name "$func_name" --region "$AWS_REGION" \
+        --query 'Environment.Variables' --output json | python3 -c '
+import json, sys, time
+v = json.load(sys.stdin) or {}
+v["COLD_START_NONCE"] = str(time.time_ns())
+print(json.dumps({"Variables": v}))')
+
+    # Update memory configuration + nonce (this invalidates existing containers)
     aws lambda update-function-configuration \
         --function-name "$func_name" \
         --memory-size "$memory" \
+        --environment "$env_json" \
         --region "$AWS_REGION" \
         --output text >/dev/null
 
@@ -69,9 +90,9 @@ measure_cold_start() {
     local endpoint=$2
 
     # Invoke via API Gateway and measure total time
-    local start_time=$(date +%s%N)
+    # Nov 2026 fix: remember the request time (epoch ms) so we read THIS request's log line.
+    local start_ms=$(python3 -c 'import time; print(int(time.time()*1000) - 1000)')
     local response=$(curl -s -w "\n%{time_total}" "$endpoint" 2>/dev/null)
-    local end_time=$(date +%s%N)
 
     # Extract timing from curl
     local total_time=$(echo "$response" | tail -1)
@@ -80,17 +101,28 @@ measure_cold_start() {
     local log_group="/aws/lambda/$func_name"
     local init_duration=""
 
-    # Wait a moment for logs to be available
-    sleep 2
-
-    # Get the most recent REPORT with initDuration
-    init_duration=$(aws logs filter-log-events \
-        --log-group-name "$log_group" \
-        --filter-pattern "REPORT" \
-        --limit 1 \
-        --region "$AWS_REGION" \
-        --query 'events[0].message' \
-        --output text 2>/dev/null | grep -oP 'Init Duration: \K[0-9.]+' || echo "")
+    # Nov 2026 fix: the old query had no --start-time and returned the OLDEST REPORT line, so every
+    # sample got the same stale value; it also used `grep -P` (not available on macOS).
+    # Now: only REPORT lines at/after this request, parsed with Python; retry while logs arrive.
+    for attempt in 1 2 3 4 5 6; do
+        sleep 3
+        init_duration=$(aws logs filter-log-events \
+            --log-group-name "$log_group" \
+            --start-time "$start_ms" \
+            --filter-pattern '"REPORT RequestId"' \
+            --region "$AWS_REGION" \
+            --query 'events[].message' \
+            --output json 2>/dev/null | python3 -c '
+import json, re, sys
+try:
+    msgs = json.load(sys.stdin) or []
+except Exception:
+    msgs = []
+vals = [m.group(1) for m in (re.search(r"Init Duration: ([0-9.]+)", x) for x in msgs) if m]
+# "" = log not delivered yet (retry); "warm" = request was served by a warm container (no init)
+print(vals[0] if vals else ("warm" if msgs else ""))')
+        [ -n "$init_duration" ] && break
+    done
 
     echo "$total_time,$init_duration"
 }

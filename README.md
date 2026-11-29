@@ -2,7 +2,8 @@
 
 This repository contains the complete experimental setup, source code, and benchmark results for the MSc thesis:
 
-**"Performance Analysis of Monolithic, Microservices, Service Mesh, and Serverless Architectures in Cloud-Native Deployments"**
+**"Toward an Evidence-Based Framework for Cloud-Native Architecture Selection: A Performance Benchmarking Study"**
+(working title until March 2026: "Performance Analysis of Monolithic, Microservices, Service Mesh, and Serverless Architectures in Cloud-Native Deployments")
 
 | | |
 |---|---|
@@ -16,25 +17,27 @@ This repository contains the complete experimental setup, source code, and bench
 
 ## Research Summary
 
-This research conducts a systematic performance evaluation of four cloud-native architectural patterns deployed on Amazon Web Services. A total of **84 benchmark executions** were performed (4 architectures × 7 scenarios × 3 repetitions) over a 5-day period (January 11-16, 2026).
+This research conducts a systematic performance evaluation of four cloud-native architectural patterns deployed on Amazon Web Services. A total of **84 benchmark executions** were performed (4 architectures × 7 scenarios × 3 repetitions). Monolithic, microservices and service mesh were measured on January 11-16, 2026; **serverless was re-measured on November 29, 2026** (see [Serverless re-run](#serverless-re-run-november-2026)).
 
 ### Key Results (Stress Test - 500 Concurrent Users)
 
-| Architecture | P50 Latency | P95 Latency | Throughput | RAM | Efficiency (RPS/GB) |
-|--------------|-------------|-------------|------------|-----|---------------------|
-| Monolithic | 287 ms | 797 ms | 540 rps | 1 GB | **540** |
-| Microservices | **245 ms** | 32,539 ms | 66 rps | 1 GB | 66 |
-| Serverless | 309 ms | 717 ms | 544 rps | ~1 GB | ~544 |
-| Service Mesh | 319 ms | **428 ms** | **571 rps** | 8 GB | 71 |
+| Architecture | P50 Latency | P95 Latency | Throughput | Errors | RAM | Efficiency (RPS/GB) |
+|--------------|-------------|-------------|------------|--------|-----|---------------------|
+| Monolithic | 287 ms | 797 ms | 540 rps | 0% | 1 GB | **540** |
+| Microservices | **245 ms** | 32,539 ms | 66 rps | 4.89% | 1 GB | 66 |
+| Serverless (re-run) | 353 ms | 613 ms | 512 rps | 0% | ≈10.75 GB avg. allocated | 48 |
+| Service Mesh | 319 ms | **428 ms** | **571 rps** | 0% | 8 GB | 71 |
 
 ### Key Findings
 
-1. **Service Mesh achieves best tail latency (P95: 428ms)** - Istio's traffic management prevents cascading failures
+1. **Service Mesh achieves best tail latency (P95: 428ms)** - Istio's traffic management prevents cascading failures (at 8x the memory)
 2. **Microservices degrade severely under stress** - P95 latency reaches 32.5 seconds due to cascading timeouts
 3. **Monolithic is most resource-efficient** - 540 RPS per GB RAM (7.6x more efficient than Service Mesh)
-4. **Serverless matches Monolithic throughput** - Automatic scaling handles 544 rps with zero provisioning
-5. **Cold starts add 2.2x latency penalty** - Serverless baseline shows 674ms vs 303ms when warm
+4. **Serverless scales without errors but at a higher median latency** - 512 rps at 500 VUs with 0% errors and 0 throttles (peak 224 concurrent executions); flat P95 (613-846 ms across all loads); cheapest only at low volume (below ~70K requests/day)
+5. **Cold starts raise the serverless baseline median by 1.4x** - init ≈ 650 ms at every memory size; 512 MB cuts cold-request time by ~30%
 6. **mTLS overhead is minimal (~30ms)** - Security without significant performance impact
+
+> Findings 4 and 5 replace the January 2026 serverless findings ("matches Monolithic throughput", "2.2x cold start penalty"), which came from an invalid run — see below.
 
 ---
 
@@ -129,10 +132,12 @@ All architectures implement identical business logic and API endpoints for fair 
 | baseline | 5 min | 10 constant | Establish baseline metrics |
 | ramp-up | 10 min | 10 → 100 | Evaluate scaling behavior |
 | steady-high | 10 min | 100 constant | Sustained high load |
-| spike | 8 min | 50 → 200 → 50 | Sudden traffic burst |
+| spike | 13 min | 50 → 200 → 50 | Sudden traffic burst |
 | **stress** | 30 min | 100 → 500 | **Identify breaking points** |
-| read-heavy | 10 min | 100 (80% reads) | Read-dominated workload |
-| write-heavy | 10 min | 100 (80% writes) | Write-dominated workload |
+| read-heavy | 5 min | 100 (95% reads) | Read-dominated workload |
+| write-heavy | 5 min | 100 (70% writes) | Write-dominated workload |
+
+*(Durations and read/write ratios corrected in November 2026 to match `benchmark-scripts/run-full-benchmark.sh`; k6 stage durations are cumulative per stage, so spike = 1+3+4+5 min and stress = 5+5+5+15 min. Default request mix: 70% reads.)*
 
 ---
 
@@ -143,6 +148,28 @@ All results are stored as JSON files for reproducibility:
 - `results/<arch>/FINAL-SUMMARY.json` - Aggregated metrics across all scenarios
 - `results/<arch>/cloudwatch-summary.json` - AWS CloudWatch metrics
 - `results/<arch>/<scenario>/run-*-summary.json` - Individual run data
+- `results/serverless/` - **January 2026 serverless run, INVALID** (kept for transparency; see `results/serverless/INVALID-RUN-README.md`)
+- `results-rerun/serverless/` - **valid serverless results** (re-run, November 29, 2026), incl. `cold-start/` and CloudWatch metrics
+- `results-rerun/analysis/` - values computed from the raw k6 logs (latency distributions, P99, all serverless table values)
+- Raw per-request k6 logs (`run-*.json`, ~5 GB each, 64 GB in total) are not stored in this repository
+
+## Serverless re-run (November 2026)
+
+The first serverless benchmark (January 14, 2026) turned out to be invalid when the raw data was audited:
+
+1. **Account concurrency limit of 10.** The AWS account allowed only 10 concurrent Lambda executions. CloudWatch recorded
+   3.94 million throttled invocations and 84.5% of API Gateway requests returned 5xx; ~91% of k6 checks failed under stress.
+2. **Product-ID mismatch.** `deploy.sh` seeded `prod-1`…`prod-10`, but the k6 script requests `prod_001`…`prod_005`
+   (the IDs used by the other three architectures). Product lookups and add-to-cart returned 404, so serverless ran a lighter workload.
+
+Fixes: the Lambda concurrency limit was raised to 1,000, `infrastructure/serverless/deploy.sh` now seeds the same 10 products
+as the monolithic store, and `cold-start-test.sh` was fixed (it re-read a stale log line, did not force cold starts on repeated
+samples, and used Linux-only `grep -P`). The complete benchmark was repeated on November 29, 2026 with the same k6 script and
+version (0.47.0), client machine, network, region and function configuration. Result: 21/21 runs with 0.00% failed checks,
+0 Lambda throttles, 1 API Gateway 5xx in 3.99 million requests, peak concurrency 224. Step-by-step: `results-rerun/RERUN-SERVERLESS-runbook.md`.
+
+Other script fixes (Nov 2026): `common/collect-metrics.sh` and `common/variables.sh` honour `RESULTS_DIR` (and refuse to overwrite
+the original results), `collect-metrics.sh` uses a portable date conversion (macOS + Linux). AWS account IDs in the re-run files are redacted.
 
 ### Sample Result Structure
 
@@ -230,8 +257,8 @@ terraform destroy
 ```bibtex
 @mastersthesis{vettivel2026cloudnative,
   author  = {Karikaran Vettivel},
-  title   = {Performance Analysis of Monolithic, Microservices, Service Mesh,
-             and Serverless Architectures in Cloud-Native Deployments},
+  title   = {Toward an Evidence-Based Framework for Cloud-Native Architecture
+             Selection: A Performance Benchmarking Study},
   school  = {University of Moratuwa},
   year    = {2026},
   address = {Sri Lanka},

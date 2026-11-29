@@ -1,0 +1,7 @@
+{
+    "architecture": "serverless",
+    "endpoint": "https://plcmo5v1oi.execute-api.us-east-1.amazonaws.com/prod",
+    "region": "us-east-1",
+    "deployed_at": "2026-11-29T05:45:00Z",
+    "aws_account": "<ACCOUNT_ID>"
+}

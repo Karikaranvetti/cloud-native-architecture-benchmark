@@ -1,0 +1,178 @@
+{
+ "scenarios": {
+  "baseline": {
+   "p50": 453.51,
+   "p95": 846.32,
+   "rps": 13.57,
+   "check_fail_pct": 0.0,
+   "runs": 3,
+   "requests": 12238
+  },
+  "ramp-up": {
+   "p50": 330.38,
+   "p95": 700.49,
+   "rps": 89.43,
+   "check_fail_pct": 0.0,
+   "runs": 3,
+   "requests": 161222
+  },
+  "steady-high": {
+   "p50": 322.0,
+   "p95": 645.29,
+   "rps": 172.45,
+   "check_fail_pct": 0.0,
+   "runs": 3,
+   "requests": 310858
+  },
+  "spike": {
+   "p50": 330.36,
+   "p95": 624.57,
+   "rps": 194.43,
+   "check_fail_pct": 0.0,
+   "runs": 3,
+   "requests": 455456
+  },
+  "stress": {
+   "p50": 352.74,
+   "p95": 612.86,
+   "rps": 511.68,
+   "check_fail_pct": 0.0,
+   "runs": 3,
+   "requests": 2764985
+  },
+  "read-heavy": {
+   "p50": 309.34,
+   "p95": 583.4,
+   "rps": 181.06,
+   "check_fail_pct": 0.0,
+   "runs": 3,
+   "requests": 163422
+  },
+  "write-heavy": {
+   "p50": 405.41,
+   "p95": 766.14,
+   "rps": 149.15,
+   "check_fail_pct": 0.0,
+   "runs": 3,
+   "requests": 134937
+  }
+ },
+ "stress_p99_runs": [
+  980.7,
+  801.5,
+  904.8
+ ],
+ "stress_p99_avg": 895.6,
+ "lambda": {
+  "catalog": {
+   "invocations": 2960596,
+   "avg_ms": 31.55,
+   "min_ms": 6.54,
+   "max_ms": 5278.5,
+   "errors": 0,
+   "throttles": 0
+  },
+  "cart": {
+   "invocations": 2588291,
+   "avg_ms": 58.57,
+   "min_ms": 6.04,
+   "max_ms": 13438.0,
+   "errors": 0,
+   "throttles": 0
+  },
+  "orders": {
+   "invocations": 484906,
+   "avg_ms": 187.65,
+   "min_ms": 56.96,
+   "max_ms": 14149.2,
+   "errors": 0,
+   "throttles": 0
+  }
+ },
+ "cold_start": {
+  "128": {
+   "catalog": {
+    "init_median": 664.3,
+    "total_median_s": 2.32,
+    "n": 10
+   },
+   "cart": {
+    "init_median": 655.5,
+    "total_median_s": 2.67,
+    "n": 10
+   },
+   "orders": {
+    "init_median": 658.6,
+    "total_median_s": 2.89,
+    "n": 10
+   },
+   "all": {
+    "init_median": 658.6,
+    "total_median_s": 2.67
+   }
+  },
+  "256": {
+   "catalog": {
+    "init_median": 660.4,
+    "total_median_s": 2.33,
+    "n": 10
+   },
+   "cart": {
+    "init_median": 661.3,
+    "total_median_s": 2.09,
+    "n": 10
+   },
+   "orders": {
+    "init_median": 662.0,
+    "total_median_s": 2.28,
+    "n": 10
+   },
+   "all": {
+    "init_median": 661.6,
+    "total_median_s": 2.27
+   }
+  },
+  "512": {
+   "catalog": {
+    "init_median": 640.8,
+    "total_median_s": 1.53,
+    "n": 10
+   },
+   "cart": {
+    "init_median": 662.2,
+    "total_median_s": 1.63,
+    "n": 10
+   },
+   "orders": {
+    "init_median": 661.8,
+    "total_median_s": 1.7,
+    "n": 10
+   },
+   "all": {
+    "init_median": 652.6,
+    "total_median_s": 1.57
+   }
+  },
+  "1024": {
+   "catalog": {
+    "init_median": 640.7,
+    "total_median_s": 1.51,
+    "n": 10
+   },
+   "cart": {
+    "init_median": 644.5,
+    "total_median_s": 1.55,
+    "n": 10
+   },
+   "orders": {
+    "init_median": 658.2,
+    "total_median_s": 1.81,
+    "n": 10
+   },
+   "all": {
+    "init_median": 647.4,
+    "total_median_s": 1.66
+   }
+  }
+ }
+}

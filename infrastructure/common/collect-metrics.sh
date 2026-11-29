@@ -4,6 +4,8 @@
 # Usage: ./collect-metrics.sh <architecture> <start_time> <end_time>
 
 set -e
+to_epoch() { python3 -c 'import sys,datetime; print(int(datetime.datetime.fromisoformat(sys.argv[1].replace("Z","+00:00")).timestamp()))' "$1"; }  # portable (macOS + Linux) replacement for GNU date -d
+
 
 ARCHITECTURE=$1
 START_TIME=$2
@@ -11,7 +13,14 @@ END_TIME=$3
 REGION=${AWS_REGION:-us-east-1}
 
 PROJECT_ROOT="$(cd "$(dirname "$0")/../../../" && pwd)"
-RESULTS_DIR="$PROJECT_ROOT/results/$ARCHITECTURE"
+# Nov 2026 fix: this line used to hard-code results/<arch>, ignoring RESULTS_DIR, which overwrote the
+# January CloudWatch files on 29 Nov (restored from backup). Now honours RESULTS_DIR and refuses the January folder.
+RESULTS_DIR="${RESULTS_DIR:-$PROJECT_ROOT/results}/$ARCHITECTURE"
+if [ "$RESULTS_DIR" = "$PROJECT_ROOT/results/$ARCHITECTURE" ] && [ "${ALLOW_ORIGINAL_RESULTS:-0}" != "1" ]; then
+    echo "[ABORT] Refusing to write into the original results folder $RESULTS_DIR"
+    echo "        Set RESULTS_DIR (e.g. RESULTS_DIR=\$PWD/results-rerun) or ALLOW_ORIGINAL_RESULTS=1 deliberately."
+    exit 1
+fi
 
 if [ -z "$ARCHITECTURE" ] || [ -z "$START_TIME" ] || [ -z "$END_TIME" ]; then
     echo "Usage: $0 <architecture> <start_time> <end_time>"
@@ -193,8 +202,8 @@ case $ARCHITECTURE in
 
             aws logs start-query \
                 --log-group-name "$LOG_GROUP" \
-                --start-time $(date -d "$START_TIME" +%s) \
-                --end-time $(date -d "$END_TIME" +%s) \
+                --start-time $(to_epoch "$START_TIME") \
+                --end-time $(to_epoch "$END_TIME") \
                 --query-string 'filter @type = "REPORT" | fields @timestamp, @duration, @billedDuration, @memorySize, @maxMemoryUsed | filter ispresent(@initDuration) | stats count() as coldStarts, avg(@initDuration) as avgColdStart, min(@initDuration) as minColdStart, max(@initDuration) as maxColdStart, pct(@initDuration, 50) as p50ColdStart, pct(@initDuration, 95) as p95ColdStart, pct(@initDuration, 99) as p99ColdStart' \
                 --region "$REGION" \
                 > "$RESULTS_DIR/coldstart-query-$FUNC.json" 2>/dev/null || echo "    (no cold start data)"

@@ -80,20 +80,40 @@ echo ""
 echo "--- Seeding DynamoDB tables ---"
 
 # Seed products
+# Nov 2026 fix: seed the SAME 10 products as monolithic/src/data/store.js (prod_001..prod_010).
+# The January run seeded "prod-1".."prod-10" while the k6 script (run-full-benchmark.sh) requests
+# prod_001..prod_005, so every product lookup / add-to-cart in the January serverless run returned 404.
 echo "Seeding products..."
-for i in {1..10}; do
-    aws dynamodb put-item \
+SEEDED=0
+while IFS='|' read -r pid pname pdesc pprice pcat pinv; do
+    [ -z "$pid" ] && continue
+    if aws dynamodb put-item \
         --table-name "$DYNAMO_PRODUCTS_TABLE" \
         --item "{
-            \"id\": {\"S\": \"prod-$i\"},
-            \"name\": {\"S\": \"Product $i\"},
-            \"description\": {\"S\": \"Description for product $i\"},
-            \"price\": {\"N\": \"$((i * 10 + 99)).99\"},
-            \"stock\": {\"N\": \"100\"}
+            \"id\": {\"S\": \"$pid\"},
+            \"name\": {\"S\": \"$pname\"},
+            \"description\": {\"S\": \"$pdesc\"},
+            \"price\": {\"N\": \"$pprice\"},
+            \"category\": {\"S\": \"$pcat\"},
+            \"inventory\": {\"N\": \"$pinv\"}
         }" \
-        --region "$AWS_REGION" 2>/dev/null || true
-done
-echo "  Seeded 10 products"
+        --region "$AWS_REGION"; then
+        SEEDED=$((SEEDED + 1))
+    fi
+done <<'PRODUCTS'
+prod_001|Laptop|High-performance laptop|999.99|Electronics|50
+prod_002|Headphones|Wireless headphones|149.99|Electronics|100
+prod_003|Keyboard|Mechanical keyboard|89.99|Electronics|75
+prod_004|Mouse|Gaming mouse|59.99|Electronics|120
+prod_005|Monitor|27-inch 4K monitor|449.99|Electronics|30
+prod_006|Webcam|HD webcam|79.99|Electronics|60
+prod_007|USB Hub|7-port USB hub|29.99|Accessories|200
+prod_008|Desk Lamp|LED desk lamp|39.99|Office|80
+prod_009|Chair|Ergonomic office chair|299.99|Furniture|25
+prod_010|Desk Mat|Large desk mat|24.99|Accessories|150
+PRODUCTS
+echo "  Seeded $SEEDED/10 products (same IDs as monolithic store)"
+[ "$SEEDED" -eq 10 ] || { echo "[ERROR] Product seeding incomplete"; exit 1; }
 
 # Wait for Lambda functions to be ready
 echo ""
