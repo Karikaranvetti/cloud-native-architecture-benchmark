@@ -17,27 +17,29 @@ This repository contains the complete experimental setup, source code, and bench
 
 ## Research Summary
 
-This research conducts a systematic performance evaluation of four cloud-native architectural patterns deployed on Amazon Web Services. A total of **84 benchmark executions** were performed (4 architectures × 7 scenarios × 3 repetitions). Monolithic, microservices and service mesh were measured on January 11-16, 2026; **serverless was re-measured on November 29, 2026** (see [Serverless re-run](#serverless-re-run-november-2026)).
+This research conducts a systematic performance evaluation of four cloud-native architectural patterns deployed on Amazon Web Services. A total of **84 benchmark executions** were performed (4 architectures × 7 scenarios × 3 repetitions). Monolithic and service mesh were measured in January 2026. **Serverless was repeated on November 29, 2026** (see [Serverless re-run](#serverless-re-run-november-2026)) and **microservices on December 15-16, 2026** (see [Microservices re-run](#microservices-re-run-december-2026)).
 
-### Key Results (Stress Test - 500 Concurrent Users)
+### Key Results (Stress Test - load rising from 100 to 500 virtual users)
 
 | Architecture | P50 Latency | P95 Latency | Throughput | Errors | RAM | Efficiency (RPS/GB) |
 |--------------|-------------|-------------|------------|--------|-----|---------------------|
-| Monolithic | 287 ms | 797 ms | 540 rps | 0% | 1 GB | **540** |
-| Microservices | **245 ms** | 32,539 ms | 66 rps | 4.89% | 1 GB | 66 |
+| Monolithic | 287 ms | 797 ms | 540 rps | 0% | 1 GB | 540 |
+| Microservices (re-run) | **278 ms** | **386 ms** | **616 rps** | 0% | 1 GB | **616** |
 | Serverless (re-run) | 353 ms | 613 ms | 512 rps | 0% | ≈10.75 GB avg. allocated | 48 |
-| Service Mesh | 319 ms | **428 ms** | **571 rps** | 0% | 8 GB | 71 |
+| Service Mesh | 319 ms | 428 ms | 571 rps | 0% | 8 GB | 71 |
 
 ### Key Findings
 
-1. **Service Mesh achieves best tail latency (P95: 428ms)** - Istio's traffic management prevents cascading failures (at 8x the memory)
-2. **Microservices degrade severely under stress** - P95 latency reaches 32.5 seconds due to cascading timeouts
-3. **Monolithic is most resource-efficient** - 540 RPS per GB RAM (7.6x more efficient than Service Mesh)
-4. **Serverless scales without errors but at a higher median latency** - 512 rps at 500 VUs with 0% errors and 0 throttles (peak 224 concurrent executions); flat P95 (613-846 ms across all loads); cheapest only at low volume (below ~70K requests/day)
-5. **Cold starts raise the serverless baseline median by 1.4x** - init ≈ 650 ms at every memory size; 512 MB cuts cold-request time by ~30%
-6. **mTLS overhead is minimal (~30ms)** - Security without significant performance impact
+1. **Microservices had the best stress results** - 616 rps and P95 386 ms on 1 GB of RAM, but with about four times the CPU of the monolith. Up to 100 users the two had similar throughput
+2. **Monolithic was the simplest deployment and used the least CPU** - 540 rps, but the highest P95 under stress (797 ms)
+3. **Service Mesh showed no performance benefit in this setup** - 571 rps and P95 428 ms with 8 GB of RAM. The overhead of Istio alone was not isolated
+4. **Serverless scaled automatically but had the highest median latency** - 512 rps, no throttling once the concurrency limit was adequate; lowest estimated cost below about 97,000 requests per day
+5. **Cold starts were rare but slow** - at most about 3% of baseline requests; init about 650 ms at every memory size; 512 MB cut the cold-request time by about 30%
+6. **A default limit can hide the real capacity** - one Linux connection-tracking limit held microservices at 66 rps; after raising only this limit the same deployment reached 616 rps
 
-> Findings 4 and 5 replace the January 2026 serverless findings ("matches Monolithic throughput", "2.2x cold start penalty"), which came from an invalid run — see below.
+> These findings replace earlier versions of this page. The January 2026 microservices result (66 rps, P95 32.5 s) was caused by a default
+> operating system limit, not by cascading calls, and the January serverless run was invalid. Architectures were measured on different days,
+> so small latency differences (about 25 ms or less) are not meaningful.
 
 ---
 
@@ -66,7 +68,7 @@ cloud-native-architecture-benchmark/
 │   │   └── template.yaml         # AWS SAM template
 │   │
 │   └── service-mesh/             # Istio configuration
-│       └── istio/
+│       └── istio/            # Early draft, NOT used in the benchmark (see its README)
 │           ├── gateway.yaml
 │           ├── virtual-services.yaml
 │           ├── destination-rules.yaml
@@ -81,18 +83,22 @@ cloud-native-architecture-benchmark/
 │   ├── serverless/
 │   └── service-mesh/
 │
+├── results-rerun/                # Valid serverless (Nov 2026) and microservices (Dec 2026) results
+│
 ├── benchmark-scripts/            # k6 Load Test Scripts
 │   ├── baseline.js               # 10 VUs, 5 minutes
 │   ├── ramp-up.js                # 10→100 VUs, 10 minutes
 │   ├── steady-high.js            # 100 VUs, 10 minutes
-│   ├── spike.js                  # 50→200→50 VUs, 8 minutes
+│   ├── spike.js                  # 50→200→50 VUs, 13 minutes
 │   ├── stress.js                 # 100→500 VUs, 30 minutes
 │   └── run-full-benchmark.sh     # Orchestration script
 │
 ├── infrastructure/               # Terraform Configurations
 │   ├── monolithic/main.tf        # EC2 t3.micro
-│   ├── microservices/main.tf     # EC2 + Docker Compose
-│   └── service-mesh/main.tf      # EKS + Istio
+│   ├── microservices/main.tf     # EC2 + Docker Compose (January, default limit)
+│   ├── microservices-rerun-2026-12/main.tf  # December re-run (raised limit)
+│   ├── serverless/               # SAM deployment, IAM policy
+│   └── service-mesh/             # main.tf (EKS); k8s/ = Kubernetes and Istio files used in the benchmark
 │
 └── docs/                         # Documentation
     └── ARCHITECTURE-DECISIONS.md
@@ -150,6 +156,9 @@ All results are stored as JSON files for reproducibility:
 - `results/<arch>/<scenario>/run-*-summary.json` - Individual run data
 - `results/serverless/` - **January 2026 serverless run, INVALID** (kept for transparency; see `results/serverless/INVALID-RUN-README.md`)
 - `results-rerun/serverless/` - **valid serverless results** (re-run, November 29, 2026), incl. `cold-start/` and CloudWatch metrics
+- `results/microservices/` - January 2026 microservices run with the **default connection-tracking limit** (see `results/microservices/DEFAULT-LIMIT-README.md`)
+- `results-rerun/microservices/` - **main microservices results** (re-run, December 15-16, 2026)
+- `results-rerun/diagnostics/conntrack-2026-12/` - the test that found the cause
 - `results-rerun/analysis/` - values computed from the raw k6 logs (latency distributions, P99, all serverless table values)
 - Raw per-request k6 logs (`run-*.json`, ~5 GB each, 64 GB in total) are not stored in this repository
 
@@ -170,6 +179,20 @@ version (0.47.0), client machine, network, region and function configuration. Re
 
 Other script fixes (Nov 2026): `common/collect-metrics.sh` and `common/variables.sh` honour `RESULTS_DIR` (and refuse to overwrite
 the original results), `collect-metrics.sh` uses a portable date conversion (macOS + Linux). AWS account IDs in the re-run files are redacted.
+
+## Microservices re-run (December 2026)
+
+In January, microservices stayed at about 65-71 rps in every high-load scenario. A diagnostic test showed the cause in the kernel log:
+the Linux connection-tracking table was full (7,680 entries, the default on t3.micro) and new connections were dropped. nginx opened a new
+connection for each request, and closed connections stayed in the table for 120 seconds, which allows about 64 new connections per second.
+
+| 100 virtual users | Default limit | Raised limit |
+|---|---|---|
+| Throughput | 71 rps | 212 rps |
+| Failed checks | 0.86% | 0% |
+
+The complete benchmark was then repeated with the limit set to 262,144 as the only intended change: 21/21 runs, 0 failed checks,
+616 rps under stress. The other architectures were not tested for similar limits.
 
 ### Sample Result Structure
 
@@ -194,11 +217,11 @@ the original results), `collect-metrics.sh` uses a portable date conversion (mac
 | Component | Technology | Version |
 |-----------|------------|---------|
 | Runtime | Node.js | 20.x |
-| Framework | Express.js | 4.18.x |
+| Framework | Express.js | 4.22.1 |
 | Container Orchestration | Kubernetes | 1.30 |
 | Service Mesh | Istio | 1.20.0 |
 | Serverless | AWS Lambda | Node.js 20.x |
-| Load Testing | k6 | Latest |
+| Load Testing | k6 | 0.47.0 |
 | Infrastructure as Code | Terraform | 1.x |
 | Cloud Provider | AWS | us-east-1 |
 
@@ -213,14 +236,14 @@ This research encountered and solved 11 practical challenges:
 3. **EKS AZ Restriction** - us-east-1e not supported by EKS
 4. **Kubernetes Version** - AMI for K8s 1.28 unavailable, used 1.30
 5. **CloudWatch Log Conflicts** - Existing resources from failed deployments
-6. **Cascading Failures** - Inter-service HTTP timeouts in microservices
+6. **Connection-Tracking Limit** - a default Linux limit held microservices at about 66 rps (first explained, wrongly, as cascading failures)
 7. **Serverless Health Check** - Lambda doesn't have `/health` endpoint
-8. **Cold Start Impact** - Low traffic amplifies cold start frequency
-9. **Instance Type Disparity** - Service mesh requires 8x more RAM
+8. **Serverless Baseline Latency** - mainly a network-path delay at low traffic, not cold starts
+9. **Resource Disparity** - the service mesh setup had 8x more RAM, but its application containers were limited to half a CPU and 256 MB
 10. **Uneven Load Distribution** - K8s scheduler placed all pods on one node
 11. **IAM Permissions** - Lambda deployment requires specific IAM policies
 
-See thesis Chapter 6 for detailed solutions.
+See thesis Section 4.7 and Chapter 6.
 
 ---
 

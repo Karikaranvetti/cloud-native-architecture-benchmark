@@ -1,0 +1,4 @@
+benchmark-catalog | built 2026-01-04T17:45:39 | last pushed 2026-01-15T07:21:49 | image id sha256:d9a4af35d908 | amd64 | MB 52
+benchmark-cart | built 2026-01-04T17:45:44 | last pushed 2026-01-15T07:21:57 | image id sha256:92e857b71326 | amd64 | MB 53
+benchmark-order | built 2026-01-04T17:45:49 | last pushed 2026-01-15T07:22:05 | image id sha256:ebe193c9bec9 | amd64 | MB 53
+benchmark-monolithic | built 2026-01-11T08:11:07 | last pushed 2026-01-11T10:12:37 | image id sha256:bcdaa09dae01 | amd64 | MB 52

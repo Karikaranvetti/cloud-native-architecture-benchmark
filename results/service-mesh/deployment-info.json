@@ -3,7 +3,7 @@
   "deployment_type": "EKS + Istio",
   "benchmark_date": "2026-01-15/16",
   "duration_hours": 4.3,
-  "aws_account": "company-sandbox (969340458399)",
+  "aws_account": "company-sandbox (XXXXXXXXXXXX)",
 
   "infrastructure": {
     "cluster_name": "benchmark-eks",
