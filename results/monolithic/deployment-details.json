@@ -7,5 +7,5 @@
     "docker_image": "karikaranmsc/benchmark-monolithic:latest",
     "region": "us-east-1",
     "deployed_at": "2026-01-11T10:16:53Z",
-    "aws_account": "883197751946"
+    "aws_account": "XXXXXXXXXXXX"
 }

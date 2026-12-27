@@ -3,7 +3,7 @@
     "endpoint": "https://ksa6tmatsf.execute-api.us-east-1.amazonaws.com/prod",
     "region": "us-east-1",
     "deployed_at": "2026-01-14T06:37:39Z",
-    "aws_account": "883197751946",
+    "aws_account": "XXXXXXXXXXXX",
     "stack_name": "cloud-benchmark-serverless",
     "components": {
         "api_gateway": {

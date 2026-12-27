@@ -1,3 +1,7 @@
+> ⚠️ **Outdated (January 2026), kept for history.** Some results and explanations here were corrected later: the microservices result was
+> limited by a default operating system setting, the January serverless run was invalid, and no benefit of the service mesh was measured.
+> See the main [README](../README.md) for the current results.
+
 # Cloud Architecture Benchmark - Master Experiment Plan
 
 ## Document Purpose
